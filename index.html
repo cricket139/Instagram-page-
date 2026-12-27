@@ -1,25 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Civil Services 60-Day Mission — Reel Studio</title>
+<title>Civil Services 60-Day Mission — Reel &amp; Story Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@600;800&family=Poppins:wght@500;600;700;800;900&family=Teko:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@600;700;800&family=Poppins:wght@500;600;700;800;900&family=Teko:wght@600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg-deep: #020617;
     --royal-mid: #0a2463;
-    --royal-bright: #1543a6;
     --gold-1: #fff6b8;
     --gold-2: #ffc93c;
     --gold-3: #e08200;
     --cyan: #00e5ff;
     --emerald: #10b981;
     --rose: #ff3b6b;
-    --card-bg: rgba(8, 19, 52, 0.78);
-    --card-border: rgba(255, 209, 82, 0.38);
+    --card-bg: rgba(8, 19, 52, 0.80);
+    --card-border: rgba(255, 209, 82, 0.40);
     --text: #f8fafc;
     --muted: #b8c7eb;
     --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
@@ -42,14 +41,13 @@
     user-select: none;
   }
 
-  /* Viewport wrapper centers exact 9:16 stage on any screen */
   #stage-viewport {
     position: fixed;
     inset: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: radial-gradient(circle at center, #081538 0%, #02040a 75%);
+    background: radial-gradient(circle at center, #081538 0%, #02040a 78%);
   }
 
   /* Exact 9:16 logical stage (450 x 800) scaled dynamically */
@@ -58,33 +56,30 @@
     width: 450px;
     height: 800px;
     overflow: hidden;
-    border-radius: 0;
     background: radial-gradient(circle at 50% 38%, #1644a8 0%, #07194b 48%, #02071c 100%);
-    box-shadow: 0 28px 90px rgba(0, 0, 0, 0.85);
+    box-shadow: 0 28px 90px rgba(0, 0, 0, 0.88);
     transform-origin: center center;
   }
 
-  /* Rotating Sunburst Rays */
+  /* Rotating Sunburst */
   .sunburst {
     position: absolute;
     inset: -260px;
     background: repeating-conic-gradient(
       from 0deg,
-      rgba(38, 122, 255, 0.16) 0deg 10deg,
+      rgba(38, 122, 255, 0.17) 0deg 10deg,
       rgba(0, 20, 70, 0) 10deg 20deg
     );
     animation: spinRays 48s linear infinite;
     pointer-events: none;
     z-index: 1;
   }
-  @keyframes spinRays {
-    to { transform: rotate(360deg); }
-  }
+  @keyframes spinRays { to { transform: rotate(360deg); } }
 
   .vignette {
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle at 50% 42%, transparent 32%, rgba(2, 6, 23, 0.72) 100%);
+    background: radial-gradient(circle at 50% 42%, transparent 32%, rgba(2, 6, 23, 0.74) 100%);
     pointer-events: none;
     z-index: 2;
   }
@@ -93,7 +88,7 @@
     position: absolute;
     border-radius: 50%;
     filter: blur(55px);
-    opacity: 0.45;
+    opacity: 0.44;
     pointer-events: none;
     z-index: 1;
   }
@@ -113,7 +108,6 @@
     z-index: 25;
   }
 
-  /* Gold metallic typography */
   .gold-text {
     background: linear-gradient(180deg, var(--gold-1) 0%, var(--gold-2) 52%, var(--gold-3) 100%);
     -webkit-background-clip: text;
@@ -122,7 +116,7 @@
     filter: drop-shadow(0 3px 0 rgba(70, 35, 0, 0.85));
   }
 
-  /* TOP HUD (Reels safe zone starts ~34px) */
+  /* TOP HUD */
   #hud-top {
     position: absolute;
     top: 34px;
@@ -150,7 +144,7 @@
     font-weight: 900;
     font-size: 13px;
     letter-spacing: 0.6px;
-    box-shadow: 0 4px 16px rgba(255, 201, 60, 0.4);
+    box-shadow: 0 4px 16px rgba(255, 201, 60, 0.42);
   }
   .live-chip {
     display: inline-flex;
@@ -199,7 +193,7 @@
     position: relative;
     height: 10px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.11);
     overflow: hidden;
   }
   .prog-fill {
@@ -222,13 +216,30 @@
     to { transform: translateX(100%); }
   }
 
-  /* SCENES CONTAINER */
+  /* Timeline Scene Dots */
+  .scene-dots {
+    display: flex;
+    gap: 5px;
+    justify-content: center;
+    margin-top: 2px;
+  }
+  .s-dot {
+    height: 3px;
+    flex: 1;
+    border-radius: 99px;
+    background: rgba(255,255,255,0.18);
+    transition: background 0.35s ease;
+  }
+  .s-dot.active { background: #ffd447; box-shadow: 0 0 8px rgba(255,212,71,0.7); }
+  .s-dot.done { background: rgba(16,185,129,0.75); }
+
+  /* SCENES */
   #scenes {
     position: absolute;
-    top: 122px;
+    top: 130px;
     left: 18px;
     right: 18px;
-    bottom: 142px;
+    bottom: 148px;
     z-index: 10;
   }
 
@@ -249,8 +260,6 @@
     transform: translateY(0) scale(1);
     pointer-events: auto;
   }
-
-  /* Stagger animation children when scene becomes active */
   .scene .anim-item {
     opacity: 0;
     transform: translateY(20px);
@@ -294,15 +303,14 @@
 
   .hero-title {
     font-family: 'Teko', 'Poppins', sans-serif;
-    font-size: 70px;
+    font-size: 68px;
     line-height: 0.88;
     letter-spacing: 1px;
     text-transform: uppercase;
     filter: drop-shadow(0 5px 0 rgba(0,0,0,0.65));
   }
-
   .sub-mission {
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 700;
     color: #dbeafe;
     letter-spacing: 0.4px;
@@ -316,7 +324,7 @@
   }
   .stat-box {
     border-radius: 16px;
-    padding: 11px 12px;
+    padding: 10px 12px;
     text-align: center;
     border: 2px solid rgba(255, 209, 82, 0.65);
     background: linear-gradient(180deg, rgba(16, 40, 102, 0.9), rgba(6, 16, 48, 0.95));
@@ -324,439 +332,1759 @@
   }
   .stat-box.mile { border-color: #10b981; }
   .stat-box.baki { border-color: #ffc93c; }
-  .stat-label {
-    font-size: 10.5px;
-    font-weight: 800;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: #cbd5e1;
-  }
-  .stat-val {
-    font-family: 'Teko', sans-serif;
-    font-size: 40px;
-    line-height: 1;
-    margin-top: 2px;
-  }
+  .stat-label { font-size: 10.5px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: #cbd5e1; }
+  .stat-val { font-family: 'Teko', sans-serif; font-size: 38px; line-height: 1; margin-top: 2px; }
   .stat-box.mile .stat-val { color: #34d399; }
   .stat-box.baki .stat-val { color: #ffd447; }
 
-  .pill-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-    max-width: 270px;
-  }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; max-width: 270px; }
   .mini-pill {
-    font-size: 10.5px;
-    font-weight: 700;
-    padding: 5px 9px;
-    border-radius: 10px;
-    background: rgba(255,255,255,0.08);
-    border: 1px solid rgba(255,255,255,0.2);
-    color: #e2e8f0;
+    font-size: 10.5px; font-weight: 700; padding: 5px 9px; border-radius: 10px;
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); color: #e2e8f0;
   }
 
-  /* Supporters list rows (Scene 2) */
-  .sup-list {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
+  /* Supporters list */
+  .sup-list { display: flex; flex-direction: column; gap: 8px; }
   .sup-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 9px 12px;
-    border-radius: 14px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 9px 12px; border-radius: 14px;
     background: linear-gradient(90deg, rgba(16, 42, 108, 0.88), rgba(9, 24, 64, 0.82));
     border: 1.5px solid rgba(0, 229, 255, 0.32);
     box-shadow: 0 6px 14px rgba(0,0,0,0.3);
   }
-  .sup-left {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    min-width: 0;
-  }
+  .sup-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
   .sup-icon {
-    width: 30px;
-    height: 30px;
-    border-radius: 10px;
+    width: 30px; height: 30px; border-radius: 10px;
     background: linear-gradient(135deg, #10b981, #059669);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 900;
-    font-size: 13px;
-    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 13px; flex-shrink: 0;
   }
   .sup-name {
-    font-size: 13.5px;
-    font-weight: 700;
-    color: #fff;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    max-width: 195px;
+    font-size: 13.5px; font-weight: 700; color: #fff;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 195px;
   }
-  .sup-amt {
-    font-family: 'Teko', sans-serif;
-    font-size: 28px;
-    line-height: 1;
-    color: #ffd447;
-    letter-spacing: 0.4px;
-    flex-shrink: 0;
-  }
+  .sup-amt { font-family: 'Teko', sans-serif; font-size: 28px; line-height: 1; color: #ffd447; flex-shrink: 0; }
 
-  /* Leaderboard (Scene 3) */
+  /* Leaderboard */
   .ulat-banner {
-    display: none;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    padding: 5px 12px;
-    border-radius: 999px;
+    display: none; align-items: center; justify-content: center; gap: 6px;
+    padding: 5px 11px; border-radius: 999px;
     background: linear-gradient(90deg, #ff3b6b, #ff8c00);
-    color: #fff;
-    font-size: 11.5px;
-    font-weight: 900;
-    letter-spacing: 0.8px;
-    text-transform: uppercase;
+    color: #fff; font-size: 10.5px; font-weight: 900; letter-spacing: 0.7px;
     box-shadow: 0 0 22px rgba(255, 59, 107, 0.7);
     animation: flashPop 0.9s ease-in-out infinite alternate;
   }
-  .ulat-banner.show { display: inline-flex; align-self: center; }
-  @keyframes flashPop {
-    from { transform: scale(0.97); }
-    to { transform: scale(1.04); }
-  }
+  .ulat-banner.show { display: inline-flex; }
+  @keyframes flashPop { from { transform: scale(0.97); } to { transform: scale(1.04); } }
 
   .rank1-hero {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 13px 14px;
-    border-radius: 18px;
+    display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 18px;
     background: linear-gradient(135deg, #6b3c00 0%, #b46900 45%, #3d2200 100%);
     border: 2.5px solid #ffe066;
     box-shadow: 0 0 28px rgba(255, 201, 60, 0.42), inset 0 1px 0 rgba(255,255,255,0.45);
   }
   .crown-box {
-    width: 50px;
-    height: 50px;
-    border-radius: 14px;
-    background: linear-gradient(180deg, #fff3a1, #f59e0b);
-    color: #3a1f00;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-weight: 900;
-    font-size: 11px;
-    line-height: 1;
-    flex-shrink: 0;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+    width: 48px; height: 48px; border-radius: 14px;
+    background: linear-gradient(180deg, #fff3a1, #f59e0b); color: #3a1f00;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 11px; line-height: 1; flex-shrink: 0;
   }
-  .crown-box span.big { font-size: 20px; }
+  .crown-box span.big { font-size: 19px; }
 
   .lb-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 8px 11px;
-    border-radius: 13px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 11px; border-radius: 13px;
     background: rgba(11, 25, 65, 0.85);
     border: 1.5px solid rgba(255, 255, 255, 0.16);
   }
   .lb-row.r2 { border-color: #cbd5e1; background: linear-gradient(90deg, rgba(71, 85, 105, 0.55), rgba(11, 25, 65, 0.88)); }
   .lb-row.r3 { border-color: #d97706; background: linear-gradient(90deg, rgba(120, 53, 15, 0.55), rgba(11, 25, 65, 0.88)); }
   .lb-num {
-    width: 26px;
-    height: 26px;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 900;
-    font-size: 12px;
-    background: rgba(255,255,255,0.14);
-    flex-shrink: 0;
+    width: 26px; height: 26px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 12px; background: rgba(255,255,255,0.14); flex-shrink: 0;
   }
   .r2 .lb-num { background: #e2e8f0; color: #0f172a; }
   .r3 .lb-num { background: #f59e0b; color: #2b1300; }
   .today-badge {
-    font-size: 9px;
-    font-weight: 800;
-    padding: 2px 6px;
-    border-radius: 6px;
-    background: #10b981;
-    color: #03261a;
-    margin-left: 5px;
-    text-transform: uppercase;
+    font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 6px;
+    background: #10b981; color: #03261a; margin-left: 5px; text-transform: uppercase;
   }
 
-  /* Goal Breakdown (Scene 4) */
+  /* Scene 4: Emotional Story Scene */
+  .story-quote-card {
+    background: linear-gradient(160deg, rgba(15, 28, 70, 0.90), rgba(5, 12, 34, 0.94));
+    border: 2px solid rgba(255, 209, 82, 0.52);
+    border-radius: 20px;
+    padding: 18px 16px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.52);
+  }
+  .story-quote-card::before {
+    content: "“";
+    position: absolute;
+    top: -18px;
+    left: 10px;
+    font-family: Georgia, serif;
+    font-size: 90px;
+    color: rgba(255, 209, 82, 0.16);
+    pointer-events: none;
+  }
+  .story-lines-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+    z-index: 2;
+  }
+  .story-line {
+    font-size: 15px;
+    line-height: 1.45;
+    font-weight: 700;
+    color: #f8fafc;
+    padding-left: 10px;
+    border-left: 3px solid #ffc93c;
+  }
+  .story-line.em {
+    color: #ffe285;
+  }
+  .story-signoff {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #93c5fd;
+    margin-top: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* Goals */
   .goal-item {
     background: rgba(8, 22, 60, 0.84);
     border: 1.5px solid rgba(255, 209, 82, 0.28);
     border-radius: 15px;
     padding: 11px 13px;
   }
-  .goal-item.done {
-    border-color: #10b981;
-    box-shadow: 0 0 16px rgba(16, 185, 129, 0.28);
-  }
-  .goal-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 13px;
-    font-weight: 700;
-    margin-bottom: 6px;
-  }
-  .goal-bar {
-    height: 11px;
-    border-radius: 999px;
-    background: rgba(255,255,255,0.1);
-    overflow: hidden;
-  }
-  .goal-bar-fill {
-    height: 100%;
-    border-radius: 999px;
-    background: linear-gradient(90deg, #38bdf8, #ffc93c);
-    transition: width 1s var(--ease-spring);
-  }
-  .goal-item.done .goal-bar-fill {
-    background: linear-gradient(90deg, #10b981, #34d399);
-  }
+  .goal-item.done { border-color: #10b981; box-shadow: 0 0 16px rgba(16, 185, 129, 0.28); }
+  .goal-head { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+  .goal-bar { height: 11px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden; }
+  .goal-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #38bdf8, #ffc93c); transition: width 1s var(--ease-spring); }
+  .goal-item.done .goal-bar-fill { background: linear-gradient(90deg, #10b981, #34d399); }
 
-  /* QR CTA (Scene 5) */
-  .qr-stage-box {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    text-align: center;
-  }
+  /* QR CTA */
+  .qr-stage-box { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
   .qr-frame {
-    position: relative;
-    width: 224px;
-    height: 224px;
-    padding: 12px;
-    border-radius: 22px;
-    background: #ffffff;
+    width: 214px; height: 214px; padding: 11px; border-radius: 22px; background: #fff;
     box-shadow: 0 0 0 4px #ffc93c, 0 0 36px rgba(255, 201, 60, 0.55);
     animation: qrPulse 2s ease-in-out infinite;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: flex; align-items: center; justify-content: center;
   }
-  @keyframes qrPulse {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.03); }
-  }
-  .qr-frame img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    image-rendering: pixelated;
-    border-radius: 8px;
-  }
+  @keyframes qrPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+  .qr-frame img { width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; border-radius: 8px; }
   .qr-placeholder {
-    width: 100%;
-    height: 100%;
-    border-radius: 12px;
-    border: 2.5px dashed #334155;
+    width: 100%; height: 100%; border-radius: 12px; border: 2.5px dashed #334155;
     background: repeating-linear-gradient(45deg, #f1f5f9, #f1f5f9 10px, #e2e8f0 10px, #e2e8f0 20px);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    color: #0f172a;
-    padding: 12px;
-    font-weight: 800;
-    font-size: 13px;
-    gap: 4px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: #0f172a; padding: 12px; font-weight: 800; font-size: 13px; gap: 4px;
   }
   .upi-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 14px;
-    border-radius: 999px;
-    background: rgba(16, 185, 129, 0.18);
-    border: 1.5px solid #10b981;
-    color: #a7f3d0;
-    font-size: 12.5px;
-    font-weight: 700;
+    display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px;
+    background: rgba(16, 185, 129, 0.18); border: 1.5px solid #10b981;
+    color: #a7f3d0; font-size: 12.5px; font-weight: 700;
   }
   .note-small-banner {
-    background: linear-gradient(90deg, #ff3b6b, #ff8c00);
-    padding: 7px 14px;
-    border-radius: 12px;
-    font-size: 11.5px;
-    font-weight: 800;
-    color: #fff;
-    box-shadow: 0 6px 16px rgba(255, 59, 107, 0.35);
+    background: linear-gradient(90deg, #ff3b6b, #ff8c00); padding: 7px 14px; border-radius: 12px;
+    font-size: 11.5px; font-weight: 800; color: #fff; box-shadow: 0 6px 16px rgba(255, 59, 107, 0.35);
   }
 
-  /* PERSISTENT ANIMATED MASCOT DOCK */
+  /* MASCOT DOCK */
   #mascot-dock {
-    position: absolute;
-    z-index: 16;
-    width: 138px;
-    height: 158px;
-    right: 12px;
-    bottom: 138px;
-    transform-origin: bottom center;
+    position: absolute; z-index: 16; width: 134px; height: 152px;
+    right: 12px; bottom: 142px; transform-origin: bottom center;
     transition: transform 0.7s var(--ease-spring), opacity 0.4s ease;
-    pointer-events: none;
-    filter: drop-shadow(0 12px 22px rgba(0,0,0,0.6));
+    pointer-events: none; filter: drop-shadow(0 12px 22px rgba(0,0,0,0.62));
   }
-  #mascot-dock.pos-s1 { transform: translate(0px, -12px) scale(1.06); }
-  #mascot-dock.pos-s2 { transform: translate(12px, 12px) scale(0.76); }
-  #mascot-dock.pos-s3 { transform: translate(12px, 14px) scale(0.74); }
-  #mascot-dock.pos-s4 { transform: translate(4px, 4px) scale(0.88); }
-  #mascot-dock.pos-s5 { transform: translate(22px, 6px) scale(0.72); opacity: 0.92; }
+  #mascot-dock.pos-s1 { transform: translate(0px, -10px) scale(1.06); }
+  #mascot-dock.pos-s2 { transform: translate(12px, 14px) scale(0.75); }
+  #mascot-dock.pos-s3 { transform: translate(12px, 16px) scale(0.72); }
+  #mascot-dock.pos-s4 { transform: translate(10px, 18px) scale(0.72); }
+  #mascot-dock.pos-s5 { transform: translate(6px, 8px) scale(0.84); }
+  #mascot-dock.pos-s6 { transform: translate(22px, 10px) scale(0.68); opacity: 0.92; }
 
   .mascot-bob {
-    width: 100%;
-    height: 100%;
-    animation: bob 2.4s ease-in-out infinite;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
+    width: 100%; height: 100%; animation: bob 2.4s ease-in-out infinite;
+    display: flex; align-items: flex-end; justify-content: center;
   }
   @keyframes bob {
     0%, 100% { transform: translateY(0px) rotate(-1deg); }
     50% { transform: translateY(-7px) rotate(1deg); }
   }
-  .mascot-bob img {
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
-  }
-
-  /* SVG Mascot Micro-animations */
+  .mascot-bob img { max-width: 100%; max-height: 100%; object-fit: contain; }
   .m-eye { transform-origin: center; transform-box: fill-box; animation: blink 3.6s infinite; }
-  @keyframes blink {
-    0%, 92%, 100% { transform: scaleY(1); }
-    96% { transform: scaleY(0.1); }
-  }
+  @keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
   .m-mouth-talk { transform-origin: center; transform-box: fill-box; animation: talk 0.34s ease-in-out infinite alternate; }
-  @keyframes talk {
-    from { transform: scaleY(0.65); }
-    to { transform: scaleY(1.2); }
-  }
+  @keyframes talk { from { transform: scaleY(0.65); } to { transform: scaleY(1.22); } }
   .m-arm-wave { transform-origin: 26% 78%; transform-box: fill-box; animation: wave 1.1s ease-in-out infinite alternate; }
-  @keyframes wave {
-    from { transform: rotate(-10deg); }
-    to { transform: rotate(14deg); }
-  }
+  @keyframes wave { from { transform: rotate(-10deg); } to { transform: rotate(14deg); } }
   .m-bang {
-    position: absolute;
-    top: -10px;
-    left: -12px;
-    font-family: 'Teko', sans-serif;
-    font-size: 38px;
-    color: #ffe033;
-    -webkit-text-stroke: 2px #0f172a;
+    position: absolute; top: -10px; left: -12px; font-family: 'Teko', sans-serif; font-size: 38px;
+    color: #ffe033; -webkit-text-stroke: 2px #0f172a;
     filter: drop-shadow(0 3px 6px rgba(0,0,0,0.6));
-    opacity: 0;
-    transform: scale(0.4) rotate(-15deg);
-    transition: all 0.3s var(--ease-spring);
+    opacity: 0; transform: scale(0.4) rotate(-15deg); transition: all 0.3s var(--ease-spring);
   }
   #mascot-dock.mood-shocked .m-bang { opacity: 1; transform: scale(1) rotate(-10deg); }
 
-  /* BOTTOM CAPTION BAR (Safe above IG description overlay) */
+  /* BOTTOM CAPTIONS */
   #hud-bottom {
-    position: absolute;
-    bottom: 62px;
-    left: 20px;
-    right: 20px;
-    z-index: 18;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
+    position: absolute; bottom: 56px; left: 18px; right: 18px; z-index: 18;
+    display: flex; flex-direction: column; align-items: center; gap: 5px;
   }
   .caption-box {
-    background: rgba(2, 6, 23, 0.88);
-    border: 2px solid #ffc93c;
-    border-radius: 14px;
-    padding: 8px 14px;
-    text-align: center;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
-    max-width: 100%;
-    transition: transform 0.3s var(--ease-spring);
+    background: rgba(2, 6, 23, 0.90); border: 2px solid #ffc93c; border-radius: 14px;
+    padding: 8px 13px; text-align: center; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65); max-width: 100%;
   }
   .caption-text {
-    font-size: 14px;
-    font-weight: 800;
-    line-height: 1.25;
-    color: #fff;
-    text-shadow: 0 2px 0 #000;
+    font-size: 13.5px; font-weight: 800; line-height: 1.3; color: #fff; text-shadow: 0 2px 0 #000;
   }
-  .caption-text mark {
-    background: transparent;
-    color: #ffd447;
-  }
-  .handle-tag {
-    font-size: 11px;
-    font-weight: 700;
-    color: rgba(226, 232, 240, 0.78);
-    letter-spacing: 0.6px;
-  }
+  .caption-text mark { background: transparent; color: #ffd447; }
+  .handle-tag { font-size: 11px; font-weight: 700; color: rgba(226, 232, 240, 0.78); letter-spacing: 0.6px; }
 
-  /* THUMBNAIL MODE LAYER (Viral mission_phone_day60 cover style) */
+  /* THUMBNAIL MODE */
   #thumb-layer {
-    position: absolute;
-    inset: 0;
-    z-index: 30;
-    display: none;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
+    position: absolute; inset: 0; z-index: 30; display: none;
+    flex-direction: column; align-items: center; justify-content: space-between;
     padding: 36px 18px 46px;
     background: radial-gradient(circle at 50% 45%, #1d5cff 0%, #0a246d 52%, #02081f 100%);
     overflow: hidden;
   }
   #thumb-layer.show { display: flex; }
   .thumb-rays {
-    position: absolute;
-    inset: -260px;
+    position: absolute; inset: -260px;
     background: repeating-conic-gradient(from 0deg, rgba(255,220,90,0.16) 0deg 10deg, transparent 10deg 20deg);
     pointer-events: none;
   }
-  .thumb-top {
-    position: relative;
-    z-index: 2;
-    text-align: center;
-    width: 100%;
-  }
+  .thumb-top { position: relative; z-index: 2; text-align: center; width: 100%; }
   .thumb-crown { font-size: 56px; line-height: 0.7; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.65)); }
   .thumb-day {
-    font-family: 'Teko', sans-serif;
-    font-size: 122px;
-    line-height: 0.86;
-    font-weight: 700;
-    letter-spacing: 2px;
+    font-family: 'Teko', sans-serif; font-size: 120px; line-height: 0.86; font-weight: 700; letter-spacing: 2px;
     background: linear-gradient(180deg, #fff8c2 0%, #ffc93c 48%, #d97706 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    -webkit-text-stroke: 4px #0b1024;
-    filter: drop-shadow(0 10px 0 #070b1a) drop-shadow(0 0 28px rgba(255,201,60,0.5));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    -webkit-text-stroke: 4px #0b1024; filter: drop-shadow(0 10px 0 #070b1a) drop-shadow(0 0 28px rgba(255,201,60,0.5));
   }
-  .thumb-boxes {
-    position: relative;
-    z-index: 2;
-    display: grid;
-    grid-template-columns: 1fr 1.15fr;
-    gap: 10px;
-    width: 100%;
-    margin-top: 8px;
+  .thumb-boxes { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1.15fr; gap: 10px; width: 100%; margin-top: 8px; }
+  .t-box { border-radius: 16px; padding: 8px 8px 10px; background: #060e26; border: 4px solid #ffd447; box-shadow: 0 8px 0 rgba(0,0,0,0.75); text-align: center; }
+  .t-box .lbl { background: #ff2e55; color: #fff; font-size: 14px; font-weight: 900; letter-spacing: 1px; border-radius: 8px; padding: 2px 8px; display: inline-block; margin-bottom: 3px; }
+  .t-box.baki .lbl { background: #1e40af; }
+  .t-box .num { font-family: 'Teko', sans-serif; font-size: 54px; line-height: 0.92; color: #ffe047; text-shadow: 0 4px 0 #000; }
+  .thumb-center { position: relative; z-index: 2; flex: 1; display: flex; align-items: center; justify-content: center; width: 100%; }
+  .thumb-mascot-wrap { width: 244px; height: 244px; display: flex; align-items: center; justify-content: center; filter: drop-shadow(0 16px 26px rgba(0,0,0,0.7)); }
+  .thumb-mascot-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .thumb-bottom { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; }
+  .thumb-trophy-txt {
+    font-family: 'Teko', sans-serif; font-size: 84px; line-height: 0.85;
+    background: linear-gradient(180deg, #fff5a8, #ffc82c, #c96c00);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    -webkit-text-stroke: 3px #0b1024; filter: drop-shadow(0 8px 0 #050814);
   }
-  .t-box {
-    border-radius: 16px;
- 
+
+  /* INSTAGRAM STORY CARD MODE */
+  #story-layer {
+    position: absolute; inset: 0; z-index: 32; display: none;
+    flex-direction: column; align-items: center; justify-content: space-between;
+    padding: 58px 24px 66px;
+    background: radial-gradient(circle at 50% 25%, #1945a8 0%, #091d54 55%, #02081c 100%);
+    text-align: center;
+  }
+  #story-layer.show { display: flex; }
+  .story-top-switch {
+    position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 96;
+    display: none; gap: 6px; padding: 6px 8px; border-radius: 999px;
+    background: rgba(8, 17, 40, 0.9); border: 1px solid rgba(255,209,82,0.45);
+  }
+  .story-top-switch.show { display: flex; }
+  .sw-btn {
+    border: none; padding: 6px 11px; border-radius: 999px; font-size: 11px; font-weight: 800;
+    cursor: pointer; background: transparent; color: #cbd5e1;
+  }
+  .sw-btn.active { background: #ffc93c; color: #0f172a; }
+  .story-body-card {
+    width: 100%; background: rgba(7, 17, 48, 0.86); border: 2px solid rgba(255,209,82,0.58);
+    border-radius: 24px; padding: 22px 18px; backdrop-filter: blur(12px);
+    box-shadow: 0 18px 46px rgba(0,0,0,0.55);
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+  }
+
+  /* Countdown */
+  #countdown {
+    position: absolute; inset: 0; z-index: 40;
+    background: rgba(2, 6, 23, 0.75); backdrop-filter: blur(4px);
+    display: none; align-items: center; justify-content: center;
+    font-family: 'Teko', sans-serif; font-size: 165px; color: #ffd447;
+    text-shadow: 0 8px 36px rgba(255,201,60,0.8);
+  }
+  #countdown.show { display: flex; }
+
+  /* Floating Dock */
+  #dock-controls {
+    position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); z-index: 90;
+    display: flex; gap: 6px; padding: 7px 9px; border-radius: 999px;
+    background: rgba(9, 17, 40, 0.94); border: 1.5px solid rgba(255, 209, 82, 0.42);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65); backdrop-filter: blur(12px);
+    max-width: 97vw; overflow-x: auto;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  #dock-controls.hidden { opacity: 0; pointer-events: none; transform: translate(-50%, 24px); }
+  .ctl-btn {
+    border: none; cursor: pointer; padding: 8px 12px; border-radius: 999px;
+    font-family: 'Poppins', sans-serif; font-size: 11.5px; font-weight: 800;
+    display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; touch-action: manipulation;
+  }
+  .btn-play { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
+  .btn-story { background: linear-gradient(135deg, #a855f7, #ec4899); color: #fff; }
+  .btn-thumb { background: linear-gradient(135deg, #ffc93c, #e68a00); color: #0f172a; }
+  .btn-admin { background: #1e293b; color: #f8fafc; border: 1px solid rgba(255,255,255,0.22); }
+
+  #exit-overlay-btn {
+    position: fixed; top: 12px; right: 12px; z-index: 98;
+    width: 34px; height: 34px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.25); background: rgba(0,0,0,0.45);
+    color: #fff; font-size: 16px; display: none; align-items: center; justify-content: center;
+    cursor: pointer; opacity: 0.25; transition: opacity 0.2s;
+  }
+  #exit-overlay-btn.show { display: flex; }
+  #exit-overlay-btn:hover, #exit-overlay-btn.bright { opacity: 0.96; }
+
+  #tap-nav { position: fixed; inset: 0; z-index: 60; display: none; }
+  #tap-nav.show { display: grid; grid-template-columns: 1fr 1fr 1fr; }
+
+  /* ADMIN MODAL WITH TABS */
+  #admin-panel {
+    position: fixed; inset: 0; z-index: 120;
+    background: rgba(2, 6, 23, 0.86); backdrop-filter: blur(8px);
+    display: none; align-items: flex-end; justify-content: center;
+  }
+  #admin-panel.open { display: flex; }
+  .admin-sheet {
+    width: 100%; max-width: 580px; max-height: 92vh;
+    background: #0b142c; border-top-left-radius: 24px; border-top-right-radius: 24px;
+    border: 1.5px solid rgba(255, 209, 82, 0.36);
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .admin-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 13px 16px; border-bottom: 1px solid rgba(255,255,255,0.12); background: #0e1b3d;
+  }
+  .tab-bar {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
+    padding: 8px 10px; background: #08122b; border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .tab-btn {
+    border: 1px solid rgba(255,255,255,0.12); background: #0f1f46; color: #cbd5e1;
+    padding: 8px 4px; border-radius: 10px; font-size: 11px; font-weight: 800;
+    cursor: pointer; touch-action: manipulation; text-align: center;
+  }
+  .tab-btn.active { background: linear-gradient(135deg, #ffc93c, #e68a00); color: #0f172a; border-color: #ffd447; }
+  .admin-body {
+    padding: 14px 16px 26px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; user-select: text;
+  }
+  .tab-pane { display: none; flex-direction: column; gap: 12px; }
+  .tab-pane.active { display: flex; }
+
+  .f-group { display: flex; flex-direction: column; gap: 5px; }
+  .f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .f-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  label { font-size: 11.5px; font-weight: 700; color: #cbd5e1; }
+  input[type="text"], input[type="number"], textarea, select {
+    width: 100%; padding: 9px 11px; border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.22); background: #060d20; color: #fff;
+    font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif; font-size: 13px;
+  }
+  input[type="range"] { width: 100%; accent-color: #ffc93c; }
+  textarea { min-height: 92px; resize: vertical; }
+  .info-box {
+    background: rgba(0, 229, 255, 0.08); border: 1px solid rgba(0, 229, 255, 0.35);
+    border-radius: 12px; padding: 10px 12px; font-size: 11.5px; line-height: 1.45; color: #dbeafe;
+  }
+  .warn-box {
+    background: rgba(255, 201, 60, 0.11); border: 1px solid rgba(255, 201, 60, 0.45);
+    border-radius: 12px; padding: 10px 12px; font-size: 11.5px; line-height: 1.45; color: #ffe8a3;
+  }
+  .a-btn {
+    border: none; cursor: pointer; padding: 10px 13px; border-radius: 11px;
+    font-family: 'Poppins', sans-serif; font-size: 12px; font-weight: 800; touch-action: manipulation;
+  }
+  .a-btn-gold { background: linear-gradient(135deg, #ffc93c, #e68a00); color: #0f172a; }
+  .a-btn-green { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
+  .a-btn-blue { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; }
+  .a-btn-pink { background: linear-gradient(135deg, #9333ea, #db2777); color: #fff; }
+  .a-btn-slate { background: #1e293b; color: #e2e8f0; border: 1px solid rgba(255,255,255,0.2); }
+  .a-btn-red { background: rgba(255, 59, 107, 0.18); color: #ff809f; border: 1px solid rgba(255,59,107,0.45); }
+  .file-pill { font-size: 11px; color: #7ef4ff; }
+</style>
+</head>
+<body>
+
+<div id="stage-viewport">
+  <div id="stage">
+    <div class="sunburst"></div>
+    <div class="glow-orb orb-a"></div>
+    <div class="glow-orb orb-b"></div>
+    <div class="vignette"></div>
+
+    <!-- TOP HUD -->
+    <div id="hud-top">
+      <div class="hud-row">
+        <div class="day-badge" id="hud-day-badge">👑 DAY 1 / 60</div>
+        <div class="live-chip"><span class="live-dot"></span><span id="hud-title-chip">MISSION UPDATE</span></div>
+      </div>
+      <div class="hud-progress-wrap">
+        <div class="hud-prog-labels">
+          <span class="raised" id="hud-raised-lbl">₹0 / ₹50,000</span>
+          <span class="target" id="hud-pct-lbl">0%</span>
+        </div>
+        <div class="prog-track"><div class="prog-fill" id="hud-prog-fill"></div></div>
+      </div>
+      <div class="scene-dots" id="scene-dots">
+        <div class="s-dot active"></div>
+        <div class="s-dot"></div>
+        <div class="s-dot"></div>
+        <div class="s-dot"></div>
+        <div class="s-dot"></div>
+        <div class="s-dot"></div>
+      </div>
+    </div>
+
+    <!-- SCENES (6 Scenes) -->
+    <div id="scenes">
+
+      <!-- SCENE 1: HOOK -->
+      <section class="scene active" data-scene="0">
+        <span class="sec-tag anim-item d1">📚 60-DAY STUDY MISSION</span>
+        <div class="anim-item d2">
+          <div class="sub-mission" id="s1-mission-name">CIVIL SERVICES MISSION</div>
+          <div class="hero-title gold-text" id="s1-day-hero">DAY 1</div>
+        </div>
+        <div class="glass-card anim-item d3" style="text-align:left; border-color: rgba(255,209,82,0.55);">
+          <div style="font-size:11px; font-weight:800; color:#93c5fd; letter-spacing:1px;">AB TAK TOTAL RAISED</div>
+          <div class="gold-text" style="font-family:'Teko',sans-serif; font-size:66px; line-height:0.9;" id="s1-total-count">₹0</div>
+          <div style="font-size:11.5px; color:#cbd5e1; font-weight:600;" id="s1-target-note">Target: ₹50,000 • Har ₹10 = ek kadam</div>
+        </div>
+        <div class="stat-grid anim-item d4">
+          <div class="stat-box mile">
+            <div class="stat-label">Aaj Mile</div>
+            <div class="stat-val" id="s1-today-val">₹0</div>
+          </div>
+          <div class="stat-box baki">
+            <div class="stat-label">Baki Target</div>
+            <div class="stat-val" id="s1-baki-val">₹50,000</div>
+          </div>
+        </div>
+        <div class="pill-row anim-item d5" id="s1-pills"></div>
+      </section>
+
+      <!-- SCENE 2: TODAY'S LIST -->
+      <section class="scene" data-scene="1">
+        <span class="sec-tag anim-item d1" style="border-color:#10b981; color:#6ee7b7; background:rgba(16,185,129,0.14);">⚡ AAJ KI NAYI LIST</span>
+        <div class="glass-card anim-item d2" style="display:flex; justify-content:space-between; align-items:center; padding:10px 14px;">
+          <div>
+            <div style="font-size:10.5px; color:#94a3b8; font-weight:700; letter-spacing:0.8px;">AAJ KA TOTAL</div>
+            <div style="font-family:'Teko',sans-serif; font-size:44px; line-height:0.9; color:#34d399;" id="s2-today-total">₹0</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:10.5px; color:#94a3b8; font-weight:700; letter-spacing:0.8px;">SUPPORTERS</div>
+            <div style="font-family:'Teko',sans-serif; font-size:40px; line-height:0.9; color:#ffd447;" id="s2-today-count">0</div>
+          </div>
+        </div>
+        <div class="sup-list" id="s2-list"></div>
+      </section>
+
+      <!-- SCENE 3: LEADERBOARD -->
+      <section class="scene" data-scene="2">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;" class="anim-item d1">
+          <span class="sec-tag" style="border-color:#ffc93c; color:#ffe07d; background:rgba(255,201,60,0.14);">🏆 TOP SUPPORTERS</span>
+          <span class="ulat-banner" id="s3-ulat-banner">🔥 ULAT-PHER! NEW #1</span>
+        </div>
+        <div id="s3-board" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </section>
+
+      <!-- SCENE 4: EMOTIONAL STORY SCENE -->
+      <section class="scene" data-scene="3">
+        <span class="sec-tag anim-item d1" style="border-color:#ec4899; color:#f9a8d4; background:rgba(236,72,153,0.15);">❤️ DIL KI BAAT / STORY</span>
+        <div class="story-quote-card anim-item d2">
+          <div class="story-lines-wrap" id="s4-story-lines"></div>
+          <div class="story-signoff anim-item d5" id="s4-story-sign">📚 Civil Services 60-Day Journey</div>
+        </div>
+      </section>
+
+      <!-- SCENE 5: EXPENSE BREAKDOWN -->
+      <section class="scene" data-scene="4">
+        <span class="sec-tag anim-item d1">🧾 ₹50,000 EXPENSE PLAN</span>
+        <div class="anim-item d2" style="font-size:13px; font-weight:700; color:#e2e8f0; line-height:1.35;">
+          Paisa bilkul transparent — har rupaya seedha padhai ke 3 targets mein:
+        </div>
+        <div id="s5-goals" style="display:flex; flex-direction:column; gap:10px;"></div>
+        <div class="glass-card anim-item d5" style="max-width:295px; padding:10px 13px; border-color:rgba(16,185,129,0.5);">
+          <div style="font-size:12px; font-weight:800; color:#6ee7b7;" id="s5-next-milestone">Next Unlock</div>
+          <div style="font-size:11px; color:#cbd5e1; margin-top:2px;" id="s5-next-left"></div>
+        </div>
+      </section>
+
+      <!-- SCENE 6: QR CTA -->
+      <section class="scene" data-scene="5">
+        <span class="sec-tag anim-item d1" style="align-self:center; border-color:#ffc93c; color:#ffe07d; background:rgba(255,201,60,0.16);">📲 SCAN &amp; SUPPORT MISSION</span>
+        <div class="qr-stage-box">
+          <div class="anim-item d2" style="font-family:'Teko',sans-serif; font-size:44px; line-height:0.95;">
+            <span class="gold-text">₹10 YA ZYADA SUPPORT KARO</span>
+          </div>
+          <div class="qr-frame anim-item d3" id="s6-qr-frame"></div>
+          <div class="upi-pill anim-item d4" id="s6-upi-pill">UPI: yourname@upi</div>
+          <div class="note-small-banner anim-item d5">₹10 se neeche walon ka naam kal ki video mein!</div>
+          <div class="anim-item d5" style="font-size:11px; color:#cbd5e1; font-weight:600;">QR Instagram Highlights mein bhi saved hai 📌</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- MASCOT -->
+    <div id="mascot-dock" class="pos-s1 mood-cheer">
+      <div class="m-bang">?!</div>
+      <div class="mascot-bob" id="mascot-inner"></div>
+    </div>
+
+    <!-- BOTTOM CAPTIONS -->
+    <div id="hud-bottom">
+      <div class="caption-box">
+        <div class="caption-text" id="hud-caption">Day 1/60 — Mission update!</div>
+      </div>
+      <div class="handle-tag" id="hud-handle">@mission_civil_60</div>
+    </div>
+
+    <!-- THUMBNAIL MODE -->
+    <div id="thumb-layer">
+      <div class="thumb-rays"></div>
+      <div class="thumb-top">
+        <div class="thumb-crown">👑</div>
+        <div class="thumb-day" id="th-day">DAY 1</div>
+        <div class="thumb-boxes">
+          <div class="t-box mile"><div class="lbl">MILE</div><div class="num" id="th-mile">0</div></div>
+          <div class="t-box baki"><div class="lbl">BAKI</div><div class="num" id="th-baki">50,000</div></div>
+        </div>
+      </div>
+      <div class="thumb-center"><div class="thumb-mascot-wrap" id="th-mascot"></div></div>
+      <div class="thumb-bottom">
+        <div style="font-size:66px; filter:drop-shadow(0 6px 8px rgba(0,0,0,0.65));">🏆</div>
+        <div class="thumb-trophy-txt" id="th-badge">TOP 1</div>
+      </div>
+    </div>
+
+    <!-- INSTAGRAM STORY CARD MODE -->
+    <div id="story-layer">
+      <div class="thumb-rays" style="opacity:0.65;"></div>
+      <div style="position:relative; z-index:2; width:100%;">
+        <div class="day-badge" id="st-day-pill" style="font-size:14px; padding:6px 16px;">👑 DAY 1 / 60 UPDATE</div>
+      </div>
+      <div class="story-body-card" style="position:relative; z-index:2;" id="story-card-content"></div>
+      <div style="position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; gap:6px;">
+        <div style="font-size:13px; font-weight:800; color:#ffd447;" id="st-footer-note">Har ₹10 = meri padhai mein ek kadam ❤️</div>
+        <div class="handle-tag" id="st-handle" style="font-size:12.5px;">@mission_civil_60</div>
+      </div>
+    </div>
+
+    <!-- COUNTDOWN -->
+    <div id="countdown">3</div>
+
+    <!-- FX CANVAS -->
+    <canvas id="fx-canvas" width="450" height="800"></canvas>
+  </div>
+</div>
+
+<!-- Story Mode Card Switcher -->
+<div class="story-top-switch" id="story-switch">
+  <button class="sw-btn active" onclick="setStoryCard('update', this)">📊 Update</button>
+  <button class="sw-btn" onclick="setStoryCard('top1', this)">🏆 Top #1</button>
+  <button class="sw-btn" onclick="setStoryCard('qr', this)">📲 QR Card</button>
+</div>
+
+<!-- Tap Nav -->
+<div id="tap-nav">
+  <div onclick="manualSkip(-1)"></div>
+  <div onclick="revealExitBtn()"></div>
+  <div onclick="manualSkip(1)"></div>
+</div>
+
+<button id="exit-overlay-btn" title="Exit" onclick="stopShow()">✕</button>
+
+<!-- Floating Dock -->
+<div id="dock-controls">
+  <button class="ctl-btn btn-play" onclick="startShow()">▶ PLAY</button>
+  <button class="ctl-btn btn-story" onclick="openStoryMode()">📲 STORY</button>
+  <button class="ctl-btn btn-thumb" onclick="openThumb()">🖼 THUMB</button>
+  <button class="ctl-btn btn-admin" onclick="openAdmin()">⚙ EDIT / SCRIPT</button>
+</div>
+
+<!-- ADMIN PANEL -->
+<div id="admin-panel" onclick="if(event.target===this) closeAdmin()">
+  <div class="admin-sheet">
+    <div class="admin-head">
+      <div style="font-weight:800; font-size:15px;">⚙ Mission Reel &amp; Story Studio</div>
+      <button class="a-btn a-btn-slate" style="padding:6px 11px;" onclick="closeAdmin()">Close</button>
+    </div>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab('tab-data', this)">📊 Daily Data</button>
+      <button class="tab-btn" onclick="switchTab('tab-script', this)">✍ Story/Script</button>
+      <button class="tab-btn" onclick="switchTab('tab-audio', this)">🎙 Voice/Music</button>
+      <button class="tab-btn" onclick="switchTab('tab-qr', this)">📲 QR &amp; Setup</button>
+    </div>
+
+    <div class="admin-body">
+
+      <!-- TAB 1: DAILY DATA -->
+      <div class="tab-pane active" id="tab-data">
+        <div id="demo-banner" class="warn-box" style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+          <span><b>Demo data active hai.</b> Real Day 1 (₹0) start karein:</span>
+          <button class="a-btn a-btn-red" style="padding:6px 10px; font-size:11px; flex-shrink:0;" onclick="resetRealDay1()">Reset ₹0</button>
+        </div>
+
+        <div class="f-group">
+          <label>Aaj Ke Supporters Paste Karein (Har line: Naam, Amount)</label>
+          <textarea id="in-today-raw" placeholder="Amit Verma, 500&#10;Priya Singh, 50&#10;Rohan Yadav, 20"></textarea>
+        </div>
+        <div class="f-row">
+          <div class="f-group">
+            <label>Small / Anonymous Total (&lt;₹10)</label>
+            <input type="number" id="in-extra-small" min="0" value="0" />
+          </div>
+          <div class="f-group">
+            <label>Current Day (1–60)</label>
+            <input type="number" id="in-day" min="1" max="365" />
+          </div>
+        </div>
+        <div class="f-row">
+          <button class="a-btn a-btn-green" onclick="mergeTodayList()">✅ Add Today &amp; Update Total</button>
+          <button class="a-btn a-btn-slate" onclick="undoLastMerge()">↩ Undo Last Add</button>
+        </div>
+        <div class="f-group">
+          <label>All-Time Leaderboard Raw Edit (Naam, Total Amount)</label>
+          <textarea id="in-all-raw" style="min-height:88px;"></textarea>
+        </div>
+        <button class="a-btn a-btn-gold" onclick="saveAllFromAdmin()">💾 Save Data &amp; Preview</button>
+      </div>
+
+      <!-- TAB 2: STORY & SCRIPT STUDIO -->
+      <div class="tab-pane" id="tab-script">
+        <div class="info-box">
+          Yahan aap <b>apni emotional script &amp; story</b> likh sakte hain. Video ke <b>Scene 4 (Dil Ki Baat)</b> mein aapki Story lines animate hongi, aur <b>Voice/Music tab</b> se script ko bulwa bhi sakte hain!
+        </div>
+
+        <div class="f-group">
+          <label>Ready Emotional Script Template Chunein (Auto-Fill Real ₹ Numbers):</label>
+          <select id="sel-script-tpl">
+            <option value="daily">🔥 Daily Update + Ulat-Pher (mission_phone style)</option>
+            <option value="day1">💔 Day 1 Emotional Intro (Civil Services Mission)</option>
+            <option value="slow">🙏 Slow / ₹0 Day Honest Appeal</option>
+            <option value="study">📚 Study Progress + Transparency Update</option>
+          </select>
+        </div>
+        <button class="a-btn a-btn-pink" onclick="generateEmotionalScript()">✨ Auto-Generate Emotional Script &amp; Story</button>
+
+        <div class="f-group">
+          <label>Scene 4: On-Screen Story Lines (Har line video mein alag slide line banegi)</label>
+          <textarea id="in-story-lines" style="min-height:82px;" placeholder="Ghar ke haalaat itne achhe nahi ki bade shehar ja saku...&#10;Isliye 60 din ka ₹50,000 Mission shuru kiya hai...&#10;Har ₹10 meri padhai mein ek kadam hai ❤️"></textarea>
+        </div>
+
+        <div class="f-group">
+          <label>Full Voiceover Script (Captions &amp; Voice Reader ke liye)</label>
+          <textarea id="in-script-text" style="min-height:132px;" placeholder="Yahan apni Hindi/Hinglish script likhein ya Auto-Generate dabayein..."></textarea>
+        </div>
+
+        <div class="f-group">
+          <label style="display:flex; align-items:center; gap:8px;">
+            <input type="checkbox" id="in-use-script-captions" style="width:auto;" /> Video Play ke waqt niche captions meri Script se chalayein
+          </label>
+        </div>
+
+        <div class="f-row">
+          <button class="a-btn a-btn-blue" onclick="copyScriptForAI()">📋 Copy Script (ElevenLabs)</button>
+          <button class="a-btn a-btn-green" onclick="speakScriptNow()">🔊 Test Speak Script</button>
+        </div>
+        <div class="f-row">
+          <button class="a-btn a-btn-slate" onclick="stopSpeech()">⏹ Stop Voice</button>
+          <button class="a-btn a-btn-gold" onclick="saveAllFromAdmin()">💾 Save Story &amp; Script</button>
+        </div>
+      </div>
+
+      <!-- TAB 3: VOICE & MUSIC -->
+      <div class="tab-pane" id="tab-audio">
+        <div class="f-group">
+          <label>Voiceover Mode (Script kaise bole?)</label>
+          <select id="in-vo-mode">
+            <option value="tts">🗣 Built-in Script Reader (Browser Hindi Voice)</option>
+            <option value="mp3">🎙 Uploaded AI Voiceover MP3 (Best Emotional Quality!)</option>
+            <option value="off">🔇 Off (Bahar / Alag App se record karein)</option>
+          </select>
+        </div>
+
+        <div class="f-row">
+          <div class="f-group">
+            <label>Upload Voiceover MP3 (ElevenLabs / AI)</label>
+            <input type="file" accept="audio/*" onchange="uploadAudioFile(event, 'vo')" />
+            <span class="file-pill" id="lbl-vo-status">Koi MP3 selected nahi</span>
+          </div>
+          <div class="f-group" style="justify-content:flex-end;">
+            <button class="a-btn a-btn-slate" onclick="fitDurationToVO()">⏱ Auto-Fit Scenes to MP3</button>
+          </div>
+        </div>
+
+        <div class="f-group">
+          <label>Browser Voice Select (Hindi / Indian Voice — device dependent)</label>
+          <select id="in-tts-voice"></select>
+        </div>
+        <div class="f-row">
+          <div class="f-group">
+            <label>Voice Speed: <span id="lbl-rate">0.94</span>x</label>
+            <input type="range" id="in-tts-rate" min="0.7" max="1.3" step="0.02" value="0.94" oninput="document.getElementById('lbl-rate').textContent=this.value" />
+          </div>
+          <div class="f-group">
+            <label>Emotional Pitch: <span id="lbl-pitch">0.92</span></label>
+            <input type="range" id="in-tts-pitch" min="0.7" max="1.25" step="0.02" value="0.92" oninput="document.getElementById('lbl-pitch').textContent=this.value" />
+          </div>
+        </div>
+
+        <hr style="border:none; border-top:1px solid rgba(255,255,255,0.1);" />
+
+        <div class="f-group">
+          <label>Background Music (BGM) Mode</label>
+          <select id="in-bgm-mode">
+            <option value="pad">🎹 Built-in Emotional Ambient Pad (No Copyright, Offline)</option>
+            <option value="mp3">🎵 Uploaded MP3 Song</option>
+            <option value="off">🔇 Off (Recommended: Instagram par 'Barsaat' lagayein!)</option>
+          </select>
+        </div>
+        <div class="f-row">
+          <div class="f-group">
+            <label>Upload Custom BGM MP3</label>
+            <input type="file" accept="audio/*" onchange="uploadAudioFile(event, 'bgm')" />
+            <span class="file-pill" id="lbl-bgm-status">Koi BGM MP3 nahi</span>
+          </div>
+          <div class="f-group">
+            <label>BGM Volume: <span id="lbl-bgm-vol">15</span>%</label>
+            <input type="range" id="in-bgm-vol" min="0" max="45" step="1" value="15" oninput="document.getElementById('lbl-bgm-vol').textContent=this.value; applyBgmVol();" />
+          </div>
+        </div>
+
+        <div class="warn-box">
+          <b>🎵 "Barsaat (official_banjaare)" kaise lagayein?</b><br/>
+          Copyright ki wajah se Instagram ka original gaana HTML file ke andar direct load nahi ho sakta. Sabse best &amp; safe tarika:<br/>
+          1. Yahan BGM <b>Off</b> rakhkar Reel record karein.<br/>
+          2. Instagram Reels / <b>Edits</b> par <b>Barsaat – official_banjaare</b> audio select karein.<br/>
+          3. Original Audio (Voiceover) <b>100%</b> aur gaana <b>12–18%</b> par set kar dein — copyright risk nahi aur trending reach bhi milegi!
+        </div>
+
+        <div class="f-group">
+          <label style="display:flex; align-items:center; gap:8px;">
+            <input type="checkbox" id="in-sfx" style="width:auto;" /> Built-in SFX (whoosh, coin chime, crown fanfare)
+          </label>
+        </div>
+        <div class="f-row">
+          <button class="a-btn a-btn-green" onclick="previewAudioTest()">▶ Preview Voice + Pad</button>
+          <button class="a-btn a-btn-gold" onclick="saveAllFromAdmin()">💾 Save Audio Settings</button>
+        </div>
+      </div>
+
+      <!-- TAB 4: MISSION & QR -->
+      <div class="tab-pane" id="tab-qr">
+        <div class="f-row">
+          <div class="f-group"><label>Mission Title</label><input type="text" id="in-title" /></div>
+          <div class="f-group"><label>Instagram Handle</label><input type="text" id="in-handle" /></div>
+        </div>
+        <div class="f-row">
+          <div class="f-group"><label>Total Target (₹)</label><input type="number" id="in-target" min="100" /></div>
+          <div class="f-group"><label>UPI ID (Scene 6 &amp; Story)</label><input type="text" id="in-upi" placeholder="yourname@upi" /></div>
+        </div>
+        <div class="f-row">
+          <div class="f-group"><label>Goal 1 Naam</label><input type="text" id="in-g1n" /></div>
+          <div class="f-group"><label>Goal 1 Amount (₹)</label><input type="number" id="in-g1" /></div>
+        </div>
+        <div class="f-row">
+          <div class="f-group"><label>Goal 2 Naam</label><input type="text" id="in-g2n" /></div>
+          <div class="f-group"><label>Goal 2 Amount (₹)</label><input type="number" id="in-g2" /></div>
+        </div>
+        <div class="f-row">
+          <div class="f-group"><label>Goal 3 Naam</label><input type="text" id="in-g3n" /></div>
+          <div class="f-group"><label>Goal 3 Amount (₹)</label><input type="number" id="in-g3" /></div>
+        </div>
+        <div class="f-row">
+          <div class="f-group">
+            <label>UPI QR Code Image (PNG/JPG)</label>
+            <input type="file" accept="image/*" onchange="uploadImageFile(event, 'qr')" />
+            <span class="file-pill" id="lbl-qr-status">Abhi upload nahi hua</span>
+          </div>
+          <div class="f-group">
+            <label>Custom Cartoon PNG (Optional)</label>
+            <input type="file" accept="image/*" onchange="uploadImageFile(event, 'avatar')" />
+            <span class="file-pill" id="lbl-av-status">Built-in SVG active</span>
+          </div>
+        </div>
+        <div class="f-row">
+          <button class="a-btn a-btn-slate" onclick="clearCustomImage('qr')">Remove QR</button>
+          <button class="a-btn a-btn-slate" onclick="clearCustomImage('avatar')">Use Default Mascot</button>
+        </div>
+        <div class="f-row">
+          <div class="f-group"><label>Seconds per Scene</label><input type="number" id="in-sec" min="2" max="30" step="0.5" /></div>
+          <div class="f-group"><label>Thumbnail Bottom Badge</label><input type="text" id="in-thumb-badge" placeholder="TOP 5" /></div>
+        </div>
+        <div class="f-row">
+          <button class="a-btn a-btn-gold" onclick="saveAllFromAdmin()">💾 Save Setup</button>
+          <button class="a-btn a-btn-slate" onclick="exportBackup()">⬇ Backup JSON</button>
+        </div>
+        <div class="f-group">
+          <label>Restore Backup JSON</label>
+          <input type="file" accept=".json,application/json" onchange="importBackup(event)" />
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = 'cs60_mission_studio_v2';
+
+const DEFAULT_STATE = {
+  isDemo: true,
+  title: 'CIVIL SERVICES MISSION',
+  handle: '@mission_civil_60',
+  upiId: 'yourname@upi',
+  day: 1,
+  totalDays: 60,
+  target: 50000,
+  extraSmall: 0,
+  prevTop1: '',
+  newTop1Alert: false,
+  qrDataUrl: '',
+  avatarDataUrl: '',
+  goals: [
+    { name: '📱 Study Phone', amount: 18000 },
+    { name: '🎓 Online Course', amount: 17000 },
+    { name: '📖 Library & Books', amount: 15000 }
+  ],
+  todayList: [
+    { name: 'Aman Verma', amount: 500 },
+    { name: 'Priya Sharma', amount: 200 },
+    { name: 'Deepak Yadav', amount: 100 },
+    { name: 'Anjali Tiwari', amount: 50 }
+  ],
+  supporters: [
+    { name: 'Aman Verma', amount: 1200 },
+    { name: 'Rohan Singh', amount: 1000 },
+    { name: 'Priya Sharma', amount: 750 },
+    { name: 'Vikash Kumar', amount: 500 },
+    { name: 'Deepak Yadav', amount: 300 },
+    { name: 'Anjali Tiwari', amount: 200 }
+  ],
+  storyLines: [
+    'Ghar ke haalaat itne achhe nahi ki bade shehar jaakar coaching kar saku…',
+    'Par Civil Services ka sapna chhodne ka dil nahi karta.',
+    'Isliye 60 din ka ₹50,000 Study Mission shuru kiya hai — Phone, Course aur Library ke liye.',
+    'Aapka sirf ₹10 bhi meri padhai ko ek kadam aage badhayega. Dil se shukriya ❤️'
+  ],
+  scriptText: 'Day 1! Doston main ek middle-class student hoon aur Civil Services ki taiyari kar raha hoon. Ghar ke haalaat itne achhe nahi ki bade shehar jaakar offline coaching kar saku, isliye online padhna chahta hoon. Par ek achhe phone, online course aur library ke liye mujhe ₹50,000 chahiye. Mujhe pata hai ek din mein nahi hoga, par 60 din mein aap sabke saath se zaroor ho sakta hai. Agar aap mera saath dena chahte hain to ₹10 ya ₹20 bhejkar meri madad kar sakte hain. Scanner meri Instagram Highlights mein hai. Dil se shukriya, milte hain Day 2 mein!',
+  useScriptCaptions: false,
+  voMode: 'tts',
+  ttsVoiceName: '',
+  ttsRate: 0.94,
+  ttsPitch: 0.92,
+  bgmMode: 'pad',
+  bgmVol: 15,
+  sfxOn: true,
+  sceneSecs: 6,
+  thumbBadge: 'TOP 6',
+  historyStack: []
+};
+
+let state = loadState();
+let audioCtx = null;
+let padTimer = null;
+let padGainNode = null;
+let voAudio = null;
+let bgmAudio = null;
+let voDuration = 0;
+let timers = [];
+let captionTimers = [];
+let currentScene = 0;
+let isPlaying = false;
+let storyCardKind = 'update';
+let exitFadeTimer = null;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('cs60_mission_studio_v1');
+    if (!raw) return structuredClone(DEFAULT_STATE);
+    const parsed = JSON.parse(raw);
+    return {
+      ...structuredClone(DEFAULT_STATE),
+      ...parsed,
+      goals: Array.isArray(parsed.goals) && parsed.goals.length === 3 ? parsed.goals : structuredClone(DEFAULT_STATE.goals),
+      storyLines: Array.isArray(parsed.storyLines) && parsed.storyLines.length ? parsed.storyLines : structuredClone(DEFAULT_STATE.storyLines),
+      supporters: Array.isArray(parsed.supporters) ? parsed.supporters : [],
+      todayList: Array.isArray(parsed.todayList) ? parsed.todayList : [],
+      historyStack: Array.isArray(parsed.historyStack) ? parsed.historyStack : []
+    };
+  } catch (e) {
+    return structuredClone(DEFAULT_STATE);
+  }
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+  catch (e) { alert('Browser storage full — chhoti image upload karein ya JSON backup le lein.'); }
+}
+
+function esc(str) {
+  return String(str ?? '').replace(/[&<>"']/g, m => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[m]);
+}
+
+function fmtINR(n) {
+  return Math.max(0, Math.round(Number(n) || 0)).toLocaleString('en-IN');
+}
+
+function calcTotals() {
+  const supSum = state.supporters.reduce((s, x) => s + (Number(x.amount) || 0), 0);
+  const total = supSum + (Number(state.extraSmall) || 0);
+  const todayTotal = state.todayList.reduce((s, x) => s + (Number(x.amount) || 0), 0);
+  const baki = Math.max(0, (Number(state.target) || 50000) - total);
+  const pct = Math.min(100, (total / Math.max(1, state.target)) * 100);
+  return { total, todayTotal, baki, pct };
+}
+
+function resizeStage() {
+  const stage = document.getElementById('stage');
+  const scale = Math.min(window.innerWidth / 450, window.innerHeight / 800);
+  stage.style.transform = `scale(${scale})`;
+}
+window.addEventListener('resize', resizeStage);
+resizeStage();
+
+/* Mascot SVG */
+function mascotSvg(mood = 'happy') {
+  const eyes = mood === 'shocked'
+    ? `<circle cx="76" cy="96" r="10" fill="#fff" stroke="#0f172a" stroke-width="3"/><circle cx="76" cy="96" r="4" fill="#0f172a"/>
+       <circle cx="124" cy="96" r="10" fill="#fff" stroke="#0f172a" stroke-width="3"/><circle cx="124" cy="96" r="4" fill="#0f172a"/>`
+    : mood === 'cheer'
+    ? `<path d="M66 96 Q76 82 86 96" fill="none" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+       <path d="M114 96 Q124 82 134 96" fill="none" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>`
+    : `<g class="m-eye"><ellipse cx="76" cy="96" rx="5.5" ry="7" fill="#0f172a"/><circle cx="78" cy="93" r="2" fill="#fff"/></g>
+       <g class="m-eye"><ellipse cx="124" cy="96" rx="5.5" ry="7" fill="#0f172a"/><circle cx="126" cy="93" r="2" fill="#fff"/></g>`;
+
+  const mouth = mood === 'shocked'
+    ? `<ellipse cx="100" cy="126" rx="10" ry="13" fill="#7f1d1d" stroke="#0f172a" stroke-width="3.5"/>`
+    : mood === 'cheer'
+    ? `<path class="m-mouth-talk" d="M80 118 Q100 144 120 118 Z" fill="#dc2626" stroke="#0f172a" stroke-width="3.5"/>
+       <path d="M86 120 H114" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`
+    : `<path class="m-mouth-talk" d="M84 120 Q100 135 116 120" fill="none" stroke="#0f172a" stroke-width="4.5" stroke-linecap="round"/>`;
+
+  return `
+  <svg viewBox="0 0 200 220" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+    <defs><linearGradient id="hdGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#1e3a8a"/></linearGradient></defs>
+    <g class="m-arm-wave">
+      <path d="M44 166 Q18 140 24 106" fill="none" stroke="#2563eb" stroke-width="20" stroke-linecap="round"/>
+      <circle cx="25" cy="100" r="12" fill="#ffd0a8" stroke="#0f172a" stroke-width="3.5"/>
+    </g>
+    <path d="M156 166 Q182 146 178 120" fill="none" stroke="#1d4ed8" stroke-width="20" stroke-linecap="round"/>
+    <circle cx="177" cy="115" r="12" fill="#ffd0a8" stroke="#0f172a" stroke-width="3.5"/>
+    <path d="M46 218 Q44 152 100 148 Q156 152 154 218 Z" fill="url(#hdGrad)" stroke="#0f172a" stroke-width="4"/>
+    <path d="M84 154 V188 M116 154 V188" stroke="#ffc93c" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="100" cy="196" r="11" fill="#ffc93c" stroke="#0f172a" stroke-width="2.5"/>
+    <text x="100" y="200" text-anchor="middle" font-size="11" font-weight="900" fill="#0f172a">₹</text>
+    <circle cx="48" cy="98" r="11" fill="#f7c094" stroke="#0f172a" stroke-width="3.5"/>
+    <circle cx="152" cy="98" r="11" fill="#f7c094" stroke="#0f172a" stroke-width="3.5"/>
+    <ellipse cx="100" cy="96" rx="52" ry="50" fill="#ffd0a8" stroke="#0f172a" stroke-width="4"/>
+    <path d="M46 88 Q42 36 100 34 Q158 36 154 88 Q144 62 128 60 Q116 44 100 58 Q82 42 70 62 Q54 64 46 88 Z" fill="#181826" stroke="#0f172a" stroke-width="3.5"/>
+    <ellipse cx="64" cy="112" rx="8" ry="4.5" fill="#fb7185" opacity="0.5"/>
+    <ellipse cx="136" cy="112" rx="8" ry="4.5" fill="#fb7185" opacity="0.5"/>
+    <rect x="57" y="81" width="36" height="27" rx="8" fill="rgba(0,229,255,0.12)" stroke="#0f172a" stroke-width="3.5"/>
+    <rect x="107" y="81" width="36" height="27" rx="8" fill="rgba(0,229,255,0.12)" stroke="#0f172a" stroke-width="3.5"/>
+    <line x1="93" y1="94" x2="107" y2="94" stroke="#0f172a" stroke-width="3.5"/>
+    ${eyes}
+    <path d="M62 75 Q76 69 88 75" fill="none" stroke="#181826" stroke-width="4" stroke-linecap="round"/>
+    <path d="M112 75 Q124 69 138 75" fill="none" stroke="#181826" stroke-width="4" stroke-linecap="round"/>
+    ${mouth}
+  </svg>`;
+}
+
+function renderMascot(mood = 'happy') {
+  const dock = document.getElementById('mascot-dock');
+  dock.classList.remove('mood-happy', 'mood-shocked', 'mood-cheer');
+  dock.classList.add('mood-' + mood);
+  const inner = document.getElementById('mascot-inner');
+  inner.innerHTML = state.avatarDataUrl ? `<img src="${state.avatarDataUrl}" alt="avatar"/>` : mascotSvg(mood);
+}
+
+function animateNumber(el, targetVal, prefix = '₹', duration = 900) {
+  const start = performance.now();
+  function frame(now) {
+    const t = Math.min(1, (now - start) / duration);
+    el.textContent = prefix + fmtINR(targetVal * (1 - Math.pow(1 - t, 3)));
+    if (t < 1) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+/* Render all scenes */
+function renderAll() {
+  const { total, todayTotal, baki, pct } = calcTotals();
+  document.getElementById('demo-banner').style.display = state.isDemo ? 'flex' : 'none';
+  document.getElementById('hud-day-badge').textContent = `👑 DAY ${state.day} / ${state.totalDays}`;
+  document.getElementById('hud-title-chip').textContent = state.title.slice(0, 18).toUpperCase();
+  document.getElementById('hud-raised-lbl').textContent = `₹${fmtINR(total)} / ₹${fmtINR(state.target)}`;
+  document.getElementById('hud-pct-lbl').textContent = `${pct.toFixed(1)}%`;
+  document.getElementById('hud-prog-fill').style.width = `${Math.max(pct, total > 0 ? 2 : 0)}%`;
+  document.getElementById('hud-handle').textContent = state.handle || '@mission_civil_60';
+
+  // Scene 1
+  document.getElementById('s1-mission-name').textContent = state.title;
+  document.getElementById('s1-day-hero').textContent = `DAY ${state.day}`;
+  document.getElementById('s1-total-count').textContent = `₹${fmtINR(total)}`;
+  document.getElementById('s1-target-note').textContent = `Target: ₹${fmtINR(state.target)} • Har ₹10 = ek kadam`;
+  document.getElementById('s1-today-val').textContent = `₹${fmtINR(todayTotal)}`;
+  document.getElementById('s1-baki-val').textContent = `₹${fmtINR(baki)}`;
+  document.getElementById('s1-pills').innerHTML = state.goals.map(g => `<span class="mini-pill">${esc(g.name)}</span>`).join('');
+
+  // Scene 2
+  document.getElementById('s2-today-total').textContent = `₹${fmtINR(todayTotal)}`;
+  document.getElementById('s2-today-count').textContent = state.todayList.length;
+  const s2List = document.getElementById('s2-list');
+  const sortedToday = [...state.todayList].sort((a, b) => b.amount - a.amount);
+  const shownToday = sortedToday.slice(0, 5);
+  s2List.innerHTML = shownToday.length
+    ? shownToday.map((item, i) => `
+      <div class="sup-row anim-item d${Math.min(i + 2, 6)}">
+        <div class="sup-left"><div class="sup-icon">₹</div><div class="sup-name">${esc(item.name)}</div></div>
+        <div class="sup-amt">+₹${fmtINR(item.amount)}</div>
+      </div>`).join('') + (sortedToday.length > 5 ? `<div class="anim-item d6" style="text-align:center; font-size:11.5px; font-weight:700; color:#ffe07d;">+${sortedToday.length - 5} aur supporters ka dil se shukriya! ❤️</div>` : '')
+    : `<div class="glass-card anim-item d3" style="text-align:center; padding:24px;"><div style="font-size:28px;">✨</div><div style="font-size:13px; font-weight:700; margin-top:6px;">Aaj pehle supporter banne ka mauka aapka!</div></div>`;
+
+  // Scene 3
+  const todayNamesSet = new Set(state.todayList.map(x => x.name.toLowerCase().trim()));
+  const sortedAll = [...state.supporters].sort((a, b) => b.amount - a.amount);
+  const top5 = sortedAll.slice(0, 5);
+  document.getElementById('s3-ulat-banner').classList.toggle('show', !!state.newTop1Alert && top5.length > 0);
+  const board = document.getElementById('s3-board');
+  if (!top5.length) {
+    board.innerHTML = `<div class="glass-card anim-item d2" style="text-align:center; padding:24px;"><div style="font-size:32px;">👑</div><div style="font-size:13.5px; font-weight:700;">Rank #1 ka taaj abhi khaali hai!</div></div>`;
+  } else {
+    const r1 = top5[0];
+    let html = `<div class="rank1-hero anim-item d2">
+      <div class="crown-box"><span class="big">👑</span><span>#1</span></div>
+      <div style="flex:1; min-width:0;">
+        <div style="font-size:10px; font-weight:800; color:#ffe885;">MISSION KING ${todayNamesSet.has(r1.name.toLowerCase().trim()) ? '<span class="today-badge">TODAY</span>' : ''}</div>
+        <div style="font-size:17px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(r1.name)}</div>
+      </div>
+      <div style="font-family:'Teko',sans-serif; font-size:38px; line-height:1; color:#fff5a8;">₹${fmtINR(r1.amount)}</div>
+    </div>`;
+    top5.slice(1).forEach((p, idx) => {
+      const rank = idx + 2;
+      const isT = todayNamesSet.has(p.name.toLowerCase().trim());
+      html += `<div class="lb-row ${rank === 2 ? 'r2' : rank === 3 ? 'r3' : ''} anim-item d${Math.min(idx + 3, 6)}">
+        <div style="display:flex; align-items:center; gap:9px; min-width:0;">
+          <div class="lb-num">#${rank}</div>
+          <div class="sup-name" style="max-width:170px;">${esc(p.name)}${isT ? '<span class="today-badge">NEW</span>' : ''}</div>
+        </div>
+        <div class="sup-amt" style="font-size:26px;">₹${fmtINR(p.amount)}</div>
+      </div>`;
+    });
+    board.innerHTML = html;
+  }
+
+  // Scene 4: Story lines
+  const lines = (state.storyLines || []).filter(Boolean).slice(0, 4);
+  document.getElementById('s4-story-lines').innerHTML = lines.map((ln, i) =>
+    `<div class="story-line ${i === lines.length - 1 ? 'em' : ''} anim-item d${Math.min(i + 2, 6)}">${esc(ln)}</div>`
+  ).join('');
+  document.getElementById('s4-story-sign').textContent = `— ${state.handle} • Day ${state.day}/${state.totalDays}`;
+
+  // Scene 5: Goals
+  let pool = total;
+  let nextGoalName = 'Mission Complete! 🎉';
+  let nextGoalLeft = `Aap sabke support se ₹${fmtINR(state.target)} poora!`;
+  let foundNext = false;
+  document.getElementById('s5-goals').innerHTML = state.goals.map((g, i) => {
+    const req = Math.max(1, Number(g.amount) || 1);
+    const filled = Math.min(req, Math.max(0, pool));
+    pool -= filled;
+    const gPct = (filled / req) * 100;
+    const done = filled >= req;
+    if (!done && !foundNext) {
+      foundNext = true;
+      nextGoalName = `Next Unlock: ${g.name}`;
+      nextGoalLeft = `Sirf ₹${fmtINR(req - filled)} aur chahiye!`;
+    }
+    return `<div class="goal-item ${done ? 'done' : ''} anim-item d${i + 2}">
+      <div class="goal-head"><span>${esc(g.name)} ${done ? '✅' : ''}</span><span style="color:${done ? '#34d399' : '#ffd447'};">₹${fmtINR(filled)} / ₹${fmtINR(req)}</span></div>
+      <div class="goal-bar"><div class="goal-bar-fill" style="width:${gPct}%"></div></div>
+    </div>`;
+  }).join('');
+  document.getElementById('s5-next-milestone').textContent = nextGoalName;
+  document.getElementById('s5-next-left').textContent = nextGoalLeft;
+
+  // Scene 6: QR
+  document.getElementById('s6-upi-pill').textContent = `UPI: ${state.upiId || 'yourname@upi'}`;
+  const qrHtml = state.qrDataUrl
+    ? `<img src="${state.qrDataUrl}" alt="UPI QR"/>`
+    : `<div class="qr-placeholder"><span style="font-size:32px;">📲</span><span>YOUR UPI QR</span><span style="font-size:10px; color:#475569;">Edit → QR &amp; Setup</span></div>`;
+  document.getElementById('s6-qr-frame').innerHTML = qrHtml;
+
+  // Thumbnail
+  document.getElementById('th-day').textContent = `DAY ${state.day}`;
+  document.getElementById('th-mile').textContent = fmtINR(todayTotal);
+  document.getElementById('th-baki').textContent = fmtINR(baki);
+  document.getElementById('th-badge').textContent = (state.thumbBadge || `TOP ${Math.max(1, state.supporters.length)}`).toUpperCase();
+  document.getElementById('th-mascot').innerHTML = state.avatarDataUrl ? `<img src="${state.avatarDataUrl}" alt="mascot"/>` : mascotSvg('cheer');
+
+  // Upload status pills
+  document.getElementById('lbl-qr-status').textContent = state.qrDataUrl ? '✅ QR Loaded & Saved' : 'Abhi upload nahi hua';
+  document.getElementById('lbl-av-status').textContent = state.avatarDataUrl ? '✅ Custom PNG Active' : 'Built-in SVG active';
+
+  // Story Card
+  renderStoryCard();
+}
+
+function renderStoryCard() {
+  const { total, todayTotal, baki, pct } = calcTotals();
+  document.getElementById('st-day-pill').textContent = `👑 DAY ${state.day} / ${state.totalDays} • ${state.title}`;
+  document.getElementById('st-handle').textContent = state.handle;
+  const wrap = document.getElementById('story-card-content');
+  const qrHtml = state.qrDataUrl
+    ? `<img src="${state.qrDataUrl}" alt="QR" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;border-radius:8px;"/>`
+    : `<div class="qr-placeholder"><span style="font-size:28px;">📲</span><span>UPLOAD QR</span></div>`;
+
+  if (storyCardKind === 'top1') {
+    const top1 = [...state.supporters].sort((a, b) => b.amount - a.amount)[0];
+    wrap.innerHTML = `
+      <div style="font-size:52px;">🏆</div>
+      <div class="gold-text" style="font-family:'Teko',sans-serif; font-size:48px; line-height:0.9;">DIL JEET LIYA YAAR!</div>
+      <div style="font-size:24px; font-weight:900; color:#fff;">${top1 ? esc(top1.name) : 'Aapka Naam Yahan!'}</div>
+      <div style="font-family:'Teko',sans-serif; font-size:64px; line-height:0.9; color:#34d399;">₹${top1 ? fmtINR(top1.amount) : '0'}</div>
+      <div style="font-size:13px; color:#cbd5e1; font-weight:600;">No. 1 Supporter ka taaj ab inke naam hai 👑<br/>Dil se bahut-bahut shukriya bhai!</div>
+    `;
+  } else if (storyCardKind === 'qr') {
+    wrap.innerHTML = `
+      <div class="gold-text" style="font-family:'Teko',sans-serif; font-size:44px; line-height:0.92;">₹10 YA ZYADA SUPPORT</div>
+      <div style="width:210px; height:210px; background:#fff; padding:10px; border-radius:18px; box-shadow:0 0 0 4px #ffc93c;">${qrHtml}</div>
+      <div class="upi-pill">UPI: ${esc(state.upiId)}</div>
+      <div style="font-size:12px; color:#e2e8f0; font-weight:600;">Civil Services 60-Day Study Mission<br/>Target: ₹${fmtINR(state.target)} (Baki ₹${fmtINR(baki)})</div>
+    `;
+  } else {
+    wrap.innerHTML = `
+      <div style="font-size:12px; font-weight:800; color:#93c5fd; letter-spacing:1px;">AAJ KA MISSION SCOREBOARD</div>
+      <div class="gold-text" style="font-family:'Teko',sans-serif; font-size:74px; line-height:0.86;">₹${fmtINR(total)}</div>
+      <div style="width:100%; height:14px; border-radius:99px; background:rgba(255,255,255,0.12); overflow:hidden;">
+        <div style="height:100%; width:${Math.max(pct, total > 0 ? 3 : 0)}%; background:linear-gradient(90deg,#00e5ff,#10b981,#ffc93c);"></div>
+      </div>
+      <div style="font-size:12px; font-weight:700; color:#ffe07d;">${pct.toFixed(1)}% poora • Target ₹${fmtINR(state.target)}</div>
+      <div class="stat-grid" style="width:100%; margin-top:4px;">
+        <div class="stat-box mile"><div class="stat-label">Aaj Mile</div><div class="stat-val">₹${fmtINR(todayTotal)}</div></div>
+        <div class="stat-box baki"><div class="stat-label">Baki</div><div class="stat-val">₹${fmtINR(baki)}</div></div>
+      </div>
+      <div style="font-size:12.5px; color:#e2e8f0; font-weight:600; margin-top:4px; line-height:1.4;">${esc((state.storyLines && state.storyLines[0]) || '')}</div>
+    `;
+  }
+}
+
+function setStoryCard(kind, btn) {
+  storyCardKind = kind;
+  document.querySelectorAll('#story-switch .sw-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderStoryCard();
+}
+
+/* Captions & Scenes */
+function captionForScene(idx) {
+  const { total, todayTotal, baki } = calcTotals();
+  const top1 = [...state.supporters].sort((a, b) => b.amount - a.amount)[0];
+  if (idx === 0) return `<mark>DAY ${state.day}/${state.totalDays}</mark> — Ab tak <mark>₹${fmtINR(total)}</mark>, baki <mark>₹${fmtINR(baki)}</mark>!`;
+  if (idx === 1) return todayTotal > 0 ? `Aaj <mark>${state.todayList.length} logon</mark> ne <mark>₹${fmtINR(todayTotal)}</mark> bheje — dil se shukriya!` : `Aaj ke pehle supporter ka naam <mark>kal headline</mark> mein!`;
+  if (idx === 2) return top1 ? (state.newTop1Alert ? `<mark>ULAT-PHER!</mark> Naya No. 1: <mark>${esc(top1.name)}</mark> 👑` : `<mark>${esc(top1.name)}</mark> ke paas hai No. 1 ka taaj!`) : `Kaun banega Mission ka <mark>pehla No. 1?</mark>`;
+  if (idx === 3) return esc((state.storyLines && state.storyLines[0]) || 'Ek middle-class student ka Civil Services sapna ❤️');
+  if (idx === 4) return `Paisa bilkul transparent — <mark>Phone, Course &amp; Library</mark>!`;
+  return `Har <mark>₹10 = ek kadam</mark> • ₹10 se neeche naam kal aayega!`;
+}
+
+function startScriptCaptionStream(totalMs) {
+  captionTimers.forEach(t => clearTimeout(t));
+  captionTimers = [];
+  if (!state.useScriptCaptions || !state.scriptText.trim()) return;
+  const chunks = state.scriptText
+    .replace(/\n+/g, ' ')
+    .split(/(?<=[।.!?])\s+|\s*\|\s*/)
+    .map(s => s.trim())
+    .filter(Boolean);
+  if (!chunks.length) return;
+  const totalWords = chunks.reduce((s, c) => s + Math.max(1, c.split(/\s+/).length), 0);
+  let elapsed = 0;
+  chunks.forEach(chunk => {
+    const words = Math.max(1, chunk.split(/\s+/).length);
+    const dur = Math.max(1200, (words / totalWords) * totalMs);
+    const highlighted = esc(chunk).replace(/(₹[\d,]+|Day\s+\d+|No\.\s*1|ulat-pher|shukriya)/gi, '<mark>$1</mark>');
+    captionTimers.push(setTimeout(() => {
+      document.getElementById('hud-caption').innerHTML = highlighted;
+    }, elapsed));
+    elapsed += dur;
+  });
+}
+
+function goScene(idx) {
+  currentScene = ((idx % 6) + 6) % 6;
+  document.querySelectorAll('.scene').forEach((el, i) => el.classList.toggle('active', i === currentScene));
+  document.querySelectorAll('#scene-dots .s-dot').forEach((d, i) => {
+    d.classList.toggle('active', i === currentScene);
+    d.classList.toggle('done', i < currentScene);
+  });
+  const dock = document.getElementById('mascot-dock');
+  dock.className = `pos-s${currentScene + 1}`;
+  if (currentScene === 2 && state.newTop1Alert) {
+    renderMascot('shocked'); spawnConfetti(68); sfxFanfare();
+  } else if (currentScene === 0) {
+    renderMascot('cheer'); animateNumber(document.getElementById('s1-total-count'), calcTotals().total, '₹', 950); spawnConfetti(38); sfxWhoosh();
+  } else if (currentScene === 3) {
+    renderMascot('happy');
+  } else {
+    renderMascot(currentScene === 5 ? 'cheer' : 'happy');
+    if (currentScene === 1 || currentScene === 5) sfxCoin(); else sfxWhoosh();
+  }
+  if (!state.useScriptCaptions) document.getElementById('hud-caption').innerHTML = captionForScene(currentScene);
+}
+
+/* Playback */
+function clearTimers() {
+  timers.forEach(t => clearTimeout(t)); timers = [];
+  captionTimers.forEach(t => clearTimeout(t)); captionTimers = [];
+}
+
+function startShow() {
+  closeAdmin();
+  stopAmbientPad();
+  stopSpeech();
+  document.getElementById('thumb-layer').classList.remove('show');
+  document.getElementById('story-layer').classList.remove('show');
+  document.getElementById('story-switch').classList.remove('show');
+  document.getElementById('dock-controls').classList.add('hidden');
+  document.getElementById('exit-overlay-btn').classList.add('show');
+  initAudio();
+  if (state.voMode === 'tts' && 'speechSynthesis' in window) {
+    try { const warm = new SpeechSynthesisUtterance(''); warm.volume = 0; speechSynthesis.speak(warm); } catch (e) {}
+  }
+  if (state.voMode === 'mp3' && voAudio) {
+    try { voAudio.load(); } catch (e) {}
+  }
+
+  const cd = document.getElementById('countdown');
+  cd.classList.add('show');
+  let n = 3;
+  cd.textContent = n;
+  clearTimers();
+  const tick = () => {
+    n--;
+    if (n > 0) { cd.textContent = n; timers.push(setTimeout(tick, 680)); }
+    else { cd.classList.remove('show'); beginTimeline(); }
+  };
+  timers.push(setTimeout(tick, 680));
+}
+
+function beginTimeline() {
+  isPlaying = true;
+  document.getElementById('tap-nav').classList.add('show');
+  renderAll();
+  const secMs = Math.max(2, Number(state.sceneSecs) || 6) * 1000;
+  const totalMs = secMs * 6;
+
+  // BGM
+  if (state.bgmMode === 'pad') startAmbientPad();
+  else if (state.bgmMode === 'mp3' && bgmAudio) {
+    bgmAudio.currentTime = 0;
+    bgmAudio.volume = Math.max(0, Math.min(1, (Number(state.bgmVol) || 15) / 100));
+    bgmAudio.play().catch(() => {});
+  }
+
+  // Voiceover
+  if (state.voMode === 'mp3' && voAudio) {
+    voAudio.currentTime = 0; voAudio.volume = 1; voAudio.play().catch(() => {});
+  } else if (state.voMode === 'tts') {
+    speakScriptNow();
+  }
+
+  goScene(0);
+  startScriptCaptionStream(totalMs);
+  for (let s = 1; s < 6; s++) timers.push(setTimeout(() => goScene(s), s * secMs));
+}
+
+function manualSkip(delta) {
+  if (!isPlaying) return;
+  clearTimers(); revealExitBtn(); goScene(currentScene + delta);
+}
+function revealExitBtn() {
+  const b = document.getElementById('exit-overlay-btn');
+  b.classList.add('bright');
+  clearTimeout(exitFadeTimer);
+  exitFadeTimer = setTimeout(() => b.classList.remove('bright'), 2400);
+}
+function openThumb() {
+  closeAdmin(); clearTimers(); stopSpeech(); stopAmbientPad(); isPlaying = false; renderAll();
+  document.getElementById('dock-controls').classList.add('hidden');
+  document.getElementById('story-layer').classList.remove('show');
+  document.getElementById('story-switch').classList.remove('show');
+  document.getElementById('thumb-layer').classList.add('show');
+  document.getElementById('exit-overlay-btn').classList.add('show');
+}
+function openStoryMode() {
+  closeAdmin(); clearTimers(); stopSpeech(); stopAmbientPad(); isPlaying = false; renderAll();
+  document.getElementById('dock-controls').classList.add('hidden');
+  document.getElementById('thumb-layer').classList.remove('show');
+  document.getElementById('story-layer').classList.add('show');
+  document.getElementById('story-switch').classList.add('show');
+  document.getElementById('exit-overlay-btn').classList.add('show');
+}
+function stopShow() {
+  clearTimers(); stopSpeech(); stopAmbientPad(); isPlaying = false;
+  if (voAudio) voAudio.pause();
+  if (bgmAudio) bgmAudio.pause();
+  document.getElementById('countdown').classList.remove('show');
+  document.getElementById('thumb-layer').classList.remove('show');
+  document.getElementById('story-layer').classList.remove('show');
+  document.getElementById('story-switch').classList.remove('show');
+  document.getElementById('tap-nav').classList.remove('show');
+  document.getElementById('exit-overlay-btn').classList.remove('show', 'bright');
+  document.getElementById('dock-controls').classList.remove('hidden');
+  goScene(0);
+}
+
+/* Built-in Web Audio SFX + Emotional Soft Ambient Pad (No Copyright!) */
+function initAudio() {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+  } catch (e) {}
+}
+function sfxTone(freq, dur, type = 'sine', vol = 0.08, delay = 0) {
+  if (!state.sfxOn || !audioCtx) return;
+  const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+  o.type = type; o.frequency.value = freq;
+  const t = audioCtx.currentTime + delay;
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol, t + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(audioCtx.destination);
+  o.start(t); o.stop(t + dur + 0.03);
+}
+function sfxCoin() { sfxTone(880, 0.14, 'triangle', 0.06, 0); sfxTone(1320, 0.22, 'sine', 0.05, 0.08); }
+function sfxWhoosh() { sfxTone(220, 0.18, 'sine', 0.04, 0); sfxTone(380, 0.18, 'triangle', 0.035, 0.05); }
+function sfxFanfare() { sfxTone(523.25, 0.16, 'triangle', 0.07, 0); sfxTone(659.25, 0.16, 'triangle', 0.07, 0.1); sfxTone(783.99, 0.34, 'triangle', 0.08, 0.2); }
+
+function startAmbientPad() {
+  stopAmbientPad();
+  initAudio();
+  if (!audioCtx) return;
+  const vol = Math.max(0.01, Math.min(0.45, (Number(state.bgmVol) || 15) / 100)) * 0.28;
+  padGainNode = audioCtx.createGain();
+  padGainNode.gain.value = vol;
+  const lp = audioCtx.createBiquadFilter();
+  lp.type = 'lowpass'; lp.frequency.value = 680;
+  padGainNode.connect(lp); lp.connect(audioCtx.destination);
+
+  const chords = [
+    [220.00, 261.63, 329.63], // Am
+    [174.61, 220.00, 261.63], // F
+    [196.00, 246.94, 293.66], // G
+    [164.81, 196.00, 246.94]  // Em
+  ];
+  let idx = 0;
+  const playChord = () => {
+    if (!audioCtx || !padGainNode) return;
+    const notes = chords[idx % chords.length];
+    idx++;
+    const now = audioCtx.currentTime;
+    notes.forEach(freq => {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = 'triangle'; o.frequency.value = freq;
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(0.28, now + 0.9);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 4.1);
+      o.connect(g); g.connect(padGainNode);
+      o.start(now); o.stop(now + 4.2);
+    });
+  };
+  playChord();
+  padTimer = setInterval(playChord, 3800);
+}
+function stopAmbientPad() {
+  if (padTimer) { clearInterval(padTimer); padTimer = null; }
+  if (padGainNode) { try { padGainNode.disconnect(); } catch (e) {} padGainNode = null; }
+}
+function applyBgmVol() {
+  const v = Math.max(0, Math.min(45, Number(document.getElementById('in-bgm-vol').value) || 15)) / 100;
+  if (bgmAudio) bgmAudio.volume = v;
+  if (padGainNode) padGainNode.gain.value = v * 0.28;
+}
+
+/* Browser TTS Script Reader */
+function populateVoices() {
+  const sel = document.getElementById('in-tts-voice');
+  if (!('speechSynthesis' in window)) {
+    sel.innerHTML = `<option value="">Browser speech support available nahi hai</option>`;
+    return;
+  }
+  const voices = speechSynthesis.getVoices();
+  const sorted = [...voices].sort((a, b) => {
+    const ai = /hi|in/i.test(a.lang) ? 0 : 1;
+    const bi = /hi|in/i.test(b.lang) ? 0 : 1;
+    return ai - bi;
+  });
+  sel.innerHTML = `<option value="">Auto Best Hindi / Indian Voice</option>` + sorted.map(v =>
+    `<option value="${esc(v.name)}">${esc(v.name)} (${esc(v.lang)})</option>`
+  ).join('');
+  if (state.ttsVoiceName) sel.value = state.ttsVoiceName;
+}
+if ('speechSynthesis' in window) {
+  speechSynthesis.onvoiceschanged = populateVoices;
+  setTimeout(populateVoices, 400);
+}
+
+function speakScriptNow() {
+  if (!('speechSynthesis' in window)) { alert('Is browser mein built-in TTS support nahi hai. MP3 Voiceover upload karein.'); return; }
+  stopSpeech();
+  const text = (document.getElementById('in-script-text')?.value || state.scriptText || '').trim();
+  if (!text) { alert('Pehle Script tab mein apni script likhein ya Auto-Generate dabayein.'); return; }
+  const u = new SpeechSynthesisUtterance(text);
+  const voices = speechSynthesis.getVoices();
+  const wanted = document.getElementById('in-tts-voice')?.value || state.ttsVoiceName;
+  const pick = voices.find(v => v.name === wanted) || voices.find(v => /hi-IN/i.test(v.lang)) || voices.find(v => /en-IN/i.test(v.lang));
+  if (pick) u.voice = pick;
+  u.lang = pick ? pick.lang : 'hi-IN';
+  u.rate = parseFloat(document.getElementById('in-tts-rate')?.value || state.ttsRate || 0.94);
+  u.pitch = parseFloat(document.getElementById('in-tts-pitch')?.value || state.ttsPitch || 0.92);
+  speechSynthesis.speak(u);
+}
+function stopSpeech() {
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+}
+function previewAudioTest() {
+  readAdminInputs();
+  if (state.bgmMode === 'pad') startAmbientPad();
+  speakScriptNow();
+  setTimeout(stopAmbientPad, 12000);
+}
+
+/* Script Auto-Generator */
+function generateEmotionalScript() {
+  const tpl = document.getElementById('sel-script-tpl').value;
+  const { total, todayTotal, baki } = calcTotals();
+  const sorted = [...state.supporters].sort((a, b) => b.amount - a.amount);
+  const top1 = sorted[0], top2 = sorted[1];
+  const todayNames = state.todayList.slice(0, 5).map(x => `${x.name} bhai ₹${fmtINR(x.amount)}`).join(', ');
+
+  let script = '';
+  let story = [];
+  if (tpl === 'day1') {
+    script = `Day ${state.day}! Doston main ek middle-class student hoon aur Civil Services ki taiyari kar raha hoon. Ghar ke haalaat itne achhe nahi ki bade shehar jaakar coaching kar saku, isliye soch raha hoon online padhun. Par ek achhe study phone, online course aur library ke liye mujhe ₹${fmtINR(state.target)} chahiye. Mujhe pata hai ek din mein nahi hoga, par 60 din mein aap sabke saath se zaroor ho sakta hai. Har ₹10 mere liye ek umeed hai. Scanner meri Instagram Highlights mein hai. Dil se shukriya!`;
+    story = [
+      'Ghar ke haalaat itne achhe nahi ki bade shehar jaakar coaching kar saku…',
+      `Isliye 60 din ka ₹${fmtINR(state.target)} Civil Services Mission shuru kiya hai.`,
+      'Target: Study Phone, Online Course aur Library.',
+      'Aapka sirf ₹10 bhi meri padhai mein ek kadam hai ❤️'
+    ];
+  } else if (tpl === 'slow') {
+    script = `Day ${state.day}. Sach bataun doston, aaj zyada support nahi aaya — sirf ₹${fmtINR(todayTotal)}. Par main haar nahi maanunga, kyunki Civil Services ki taiyari sabr aur mehnat maangti hai. Ab tak total ₹${fmtINR(total)} hue hain aur ₹${fmtINR(baki)} abhi baki hain. Agar yeh video aap tak pahunchi hai, to sirf ek share ya ₹10 ka support meri bahut badi help karega. Scanner Highlights mein hai, milte hain Day ${state.day + 1} mein!`;
+    story = [
+      `Day ${state.day} — Aaj sirf ₹${fmtINR(todayTotal)} mile, par umeed zinda hai.`,
+      `Ab tak ₹${fmtINR(total)} ikattha hue, ₹${fmtINR(baki)} baki hain.`,
+      'Kabhi-kabhi din dheema hota hai, par sapna bada hai.',
+      'Bas ek share ya ₹10 ka saath bahut mayne rakhta hai 🙏'
+    ];
+  } else if (tpl === 'study') {
+    script = `Day ${state.day} — Aaj maine apni padhai ka target poora kiya aur saath hi aap sabka pyaar bhi dekha! Ab tak hamare mission mein ₹${fmtINR(total)} jud chuke hain aur ₹${fmtINR(baki)} baki hain. Yeh har ek rupaya seedha mere Study Phone, Online Course aur Library mein ja raha hai. ${top1 ? `Abhi No. 1 par hain ${top1.name} ji ₹${fmtINR(top1.amount)} ke saath — dil se shukriya bhai!` : ''} Scanner Highlights mein hai, milte hain kal!`;
+    story = [
+      'Har ₹10 ka poora hisaab — 100% transparent.',
+      `Ab tak ₹${fmtINR(total)} / ₹${fmtINR(state.target)} poora ho chuka hai.`,
+      'Paisa seedha Phone, Online Course aur Library mein lagega.',
+      'Padhai jari hai — aapka saath sabse badi taaqat hai 📚'
+    ];
+  } else {
+    const ulat = state.newTop1Alert && top1 && state.prevTop1
+      ? `Aur aaj leaderboard mein bahut bada ulat-pher ho gaya hai! ${top1.name} ji ne ₹${fmtINR(top1.amount)} ke saath ${state.prevTop1} ji ko hata kar No. 1 ka taaj jeet liya hai!`
+      : (top1 ? `Abhi No. 1 ka taaj ${top1.name} ji ke paas hai, ₹${fmtINR(top1.amount)} ke saath.` : '');
+    script = `Day ${state.day}! Kal mujhe ${state.todayList.length} supporters ne total ₹${fmtINR(todayTotal)} bhejkar sach mein hairan kar diya! ${ulat} ${top2 ? `Doosre number par hain ${top2.name} ji ₹${fmtINR(top2.amount)} ke saath — dil se shukriya!` : ''} ${todayNames ? `Aaj ki list: ${todayNames}.` : ''} Ab tak total ₹${fmtINR(total)} mile hain aur target mein ₹${fmtINR(baki)} baki hain. ₹10 se neeche walon ka naam kal next video mein aayega, dil se sorry! Scanner meri Highlight mein hai — milte hain Day ${state.day + 1} mein!`;
+    story = [
+      `Day ${state.day}: Aaj ₹${fmtINR(todayTotal)} ka support mila!`,
+      top1 ? `No. 1: ${top1.name} (₹${fmtINR(top1.amount)}) 👑` : 'Pehla No. 1 ka taaj abhi khaali hai!',
+      `Total ₹${fmtINR(total)} mile • Baki ₹${fmtINR(baki)}`,
+      'Aap sabka pyaar meri sabse badi himmat hai ❤️'
+    ];
+  }
+
+  document.getElementById('in-script-text').value = script;
+  document.getElementById('in-story-lines').value = story.join('\n');
+  state.scriptText = script;
+  state.storyLines = story;
+  saveState();
+  renderAll();
+}
+
+function copyScriptForAI() {
+  const txt = document.getElementById('in-script-text').value.trim();
+  if (!txt) { alert('Pehle script likhein ya Auto-Generate dabayein.'); return; }
+  navigator.clipboard?.writeText(txt).then(
+    () => alert('Script copy ho gayi! Ab ElevenLabs ya apne AI voice tool mein paste karke emotional Hindi MP3 bana lein.'),
+    () => { document.getElementById('in-script-text').select(); document.execCommand('copy'); alert('Script copy ho gayi!'); }
+  );
+}
+
+/* Particles */
+const fxCanvas = document.getElementById('fx-canvas');
+const fctx = fxCanvas.getContext('2d');
+let particles = [];
+const ambient = Array.from({ length: 24 }, () => ({
+  x: Math.random() * 450, y: Math.random() * 800,
+  r: 1 + Math.random() * 2.2, v: 0.25 + Math.random() * 0.55, a: 0.2 + Math.random() * 0.5
+}));
+function spawnConfetti(count = 45) {
+  const cols = ['#ffd447', '#00e5ff', '#ff3b6b', '#10b981', '#ffffff'];
+  for (let i = 0; i < count; i++) {
+    particles.push({
+      x: 225 + (Math.random() - 0.5) * 160, y: 190 + (Math.random() - 0.5) * 80,
+      vx: (Math.random() - 0.5) * 9, vy: -3 - Math.random() * 6,
+      s: 5 + Math.random() * 5, rot: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.3,
+      col: cols[i % cols.length], life: 1
+    });
+  }
+}
+function fxLoop() {
+  fctx.clearRect(0, 0, 450, 800);
+  ambient.forEach(p => {
+    p.y -= p.v; if (p.y < -10) { p.y = 810; p.x = Math.random() * 450; }
+    fctx.fillStyle = `rgba(255, 224, 125, ${p.a})`;
+    fctx.beginPath(); fctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); fctx.fill();
+  });
+  particles = particles.filter(p => p.life > 0.02);
+  particles.forEach(p => {
+    p.x += p.vx; p.y += p.vy; p.vy += 0.22; p.rot += p.vr; p.life -= 0.015;
+    fctx.save(); fctx.globalAlpha = Math.max(0, p.life);
+    fctx.translate(p.x, p.y); fctx.rotate(p.rot); fctx.fillStyle = p.col;
+    fctx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * 0.65); fctx.restore();
+  });
+  requestAnimationFrame(fxLoop);
+}
+fxLoop();
+
+/* Admin Panel & Tabs */
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+function openAdmin() { fillAdminInputs(); populateVoices(); document.getElementById('admin-panel').classList.add('open'); }
+function closeAdmin() { document.getElementById('admin-panel').classList.remove('open'); }
+
+function fillAdminInputs() {
+  document.getElementById('in-day').value = state.day;
+  document.getElementById('in-extra-small').value = state.extraSmall || 0;
+  document.getElementById('in-all-raw').value = [...state.supporters].sort((a, b) => b.amount - a.amount).map(x => `${x.name}, ${x.amount}`).join('\n');
+  document.getElementById('in-story-lines').value = (state.storyLines || []).join('\n');
+  document.getElementById('in-script-text').value = state.scriptText || '';
+  document.getElementById('in-use-script-captions').checked = !!state.useScriptCaptions;
+  document.getElementById('in-vo-mode').value = state.voMode || 'tts';
+  document.getElementById('in-tts-rate').value = state.ttsRate || 0.94;
+  document.getElementById('lbl-rate').textContent = state.ttsRate || 0.94;
+  document.getElementById('in-tts-pitch').value = state.ttsPitch || 0.92;
+  document.getElementById('lbl-pitch').textContent = state.ttsPitch || 0.92;
+  document.getElementById('in-bgm-mode').value = state.bgmMode || 'pad';
+  document.getElementById('in-bgm-vol').value = state.bgmVol ?? 15;
+  document.getElementById('lbl-bgm-vol').textContent = state.bgmVol ?? 15;
+  document.getElementById('in-sfx').checked = !!state.sfxOn;
+  document.getElementById('in-title').value = state.title;
+  document.getElementById('in-handle').value = state.handle;
+  document.getElementById('in-target').value = state.target;
+  document.getElementById('in-upi').value = state.upiId;
+  document.getElementById('in-g1n').value = state.goals[0].name;
+  document.getElementById('in-g1').value = state.goals[0].amount;
+  document.getElementById('in-g2n').value = state.goals[1].name;
+  document.getElementById('in-g2').value = state.goals[1].amount;
+  document.getElementById('in-g3n').value = state.goals[2].name;
+  document.getElementById('in-g3').value = state.goals[2].amount;
+  document.getElementById('in-sec').value = state.sceneSecs || 6;
+  document.getElementById('in-thumb-badge').value = state.thumbBadge || '';
+}
+
+function readAdminInputs() {
+  state.day = Math.max(1, parseInt(document.getElementById('in-day').value) || state.day);
+  state.extraSmall = Math.max(0, parseInt(document.getElementById('in-extra-small').value) || 0);
+  state.storyLines = document.getElementById('in-story-lines').value.split('\n').map(s => s.trim()).filter(Boolean);
+  state.scriptText = document.getElementById('in-script-text').value.trim();
+  state.useScriptCaptions = document.getElementById('in-use-script-captions').checked;
+  state.voMode = document.getElementById('in-vo-mode').value;
+  state.ttsVoiceName = document.getElementById('in-tts-voice').value;
+  state.ttsRate = parseFloat(document.getElementById('in-tts-rate').value) || 0.94;
+  state.ttsPitch = parseFloat(document.getElementById('in-tts-pitch').value) || 0.92;
+  state.bgmMode = document.getElementById('in-bgm-mode').value;
+  state.bgmVol = parseInt(document.getElementById('in-bgm-vol').value);
+  if (isNaN(state.bgmVol)) state.bgmVol = 15;
+  state.sfxOn = document.getElementById('in-sfx').checked;
+  state.title = document.getElementById('in-title').value.trim() || state.title;
+  state.handle = document.getElementById('in-handle').value.trim() || state.handle;
+  state.target = Math.max(100, parseInt(document.getElementById('in-target').value) || 50000);
+  state.upiId = document.getElementById('in-upi').value.trim() || state.upiId;
+  state.goals = [
+    { name: document.getElementById('in-g1n').value.trim() || '📱 Study Phone', amount: Math.max(100, parseInt(document.getElementById('in-g1').value) || 18000) },
+    { name: document.getElementById('in-g2n').value.trim() || '🎓 Online Course', amount: Math.max(100, parseInt(document.getElementById('in-g2').value) || 17000) },
+    { name: document.getElementById('in-g3n').value.trim() || '📖 Library & Books', amount: Math.max(100, parseInt(document.getElementById('in-g3').value) || 15000) }
+  ];
+  state.sceneSecs = Math.max(2, parseFloat(document.getElementById('in-sec').value) || 6);
+  state.thumbBadge = document.getElementById('in-thumb-badge').value.trim() || `TOP ${Math.max(1, state.supporters.length)}`;
+}
+
+function parseDonationLines(raw) {
+  const out = [];
+  raw.split(/\n+/).forEach(line => {
+    const clean = line.trim(); if (!clean) return;
+    const m = clean.match(/^(.*?)[\s,:\-\|₹]*(?:rs\.?|inr|₹)?\s*([\d,]+(?:\.\d{1,2})?)\s*$/i);
+    if (!m) return;
+    let name = m[1].replace(/[-:,|₹]+$/g, '').replace(/^(?:\d+[\.\)]\s*|[\-\*\•]\s*)/, '').trim();
+    const amount = parseFloat(m[2].replace(/,/g, ''));
+    if (name && !isNaN(amount) && amount > 0) out.push({ name, amount: Math.round(amount) });
+  });
+  return out;
+}
+
+function mergeTodayList() {
+  const entries = parseDonationLines(document.getElementById('in-today-raw').value);
+  if (!entries.length) { alert('Pehle "Naam, Amount" format mein kam se kam ek supporter likhein.'); return; }
+  state.historyStack.push(JSON.stringify({
+    day: state.day, extraSmall: state.extraSmall, prevTop1: state.prevTop1,
+    newTop1Alert: state.newTop1Alert, todayList: state.todayList, supporters: state.supporters
+  }));
+  if (state.historyStack.length > 10) state.historyStack.shift();
+  const oldTop = [...state.supporters].sort((a, b) => b.amount - a.amount)[0]?.name || '';
+  readAdminInputs();
+  state.isDemo = false;
+  const map = new Map();
+  state.supporters.forEach(s => map.set(s.name.toLowerCase().trim(), { ...s }));
+  entries.forEach(e => {
+    const k = e.name.toLowerCase().trim();
+    if (map.has(k)) map.get(k).amount += e.amount;
+    else map.set(k, { name: e.name, amount: e.amount });
+  });
+  state.supporters = Array.from(map.values()).sort((a, b) => b.amount - a.amount);
+  state.todayList = entries;
+  const newTop = state.supporters[0]?.name || '';
+  state.prevTop1 = oldTop;
+  state.newTop1Alert = !!(oldTop && newTop && oldTop.toLowerCase() !== newTop.toLowerCase());
+  document.getElementById('in-today-raw').value = '';
+  saveState(); fillAdminInputs(); renderAll();
+  alert(`Merged! ${entries.length} supporters add ho gaye${state.newTop1Alert ? ' — Naya #1 ULAT-PHER detected! 🔥' : ''}`);
+}
+
+function undoLastMerge() {
+  if (!state.historyStack.length) { alert('Undo ke liye koi previous update nahi hai.'); return; }
+  Object.assign(state, JSON.parse(state.historyStack.pop()));
+  saveState(); fillAdminInputs(); renderAll();
+}
+
+function saveAllFromAdmin() {
+  readAdminInputs();
+  const edited = parseDonationLines(document.getElementById('in-all-raw').value);
+  if (edited.length || document.getElementById('in-all-raw').value.trim() === '') {
+    state.supporters = edited.sort((a, b) => b.amount - a.amount);
+    if (edited.length) state.isDemo = false;
+  }
+  saveState(); renderAll(); closeAdmin();
+}
+
+function resetRealDay1() {
+  if (!confirm('Demo data hatakar fresh Day 1 (₹0) start karein?')) return;
+  state.isDemo = false; state.day = 1; state.extraSmall = 0; state.prevTop1 = ''; state.newTop1Alert = false;
+  state.todayList = []; state.supporters = []; state.thumbBadge = 'DAY 1'; state.historyStack = [];
+  saveState(); fillAdminInputs(); renderAll();
+}
+
+function uploadImageFile(event, kind) {
+  const file = event.target.files?.[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const img = new Image();
+    img.onload = () => {
+      const maxDim = kind === 'qr' ? 520 : 420;
+      let w = img.width, h = img.height;
+      if (w > maxDim || h > maxDim) {
+        const r = Math.min(maxDim / w, maxDim / h); w = Math.round(w * r); h = Math.round(h * r);
+      }
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      c.getContext('2d').drawImage(img, 0, 0, w, h);
+      const dataUrl = c.toDataURL('image/png', 0.92);
+      if (kind === 'qr') state.qrDataUrl = dataUrl; else state.avatarDataUrl = dataUrl;
+      saveState(); renderAll();
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+function clearCustomImage(kind) {
+  if (kind === 'qr') state.qrDataUrl = ''; else state.avatarDataUrl = '';
+  saveState(); renderAll();
+}
+
+function uploadAudioFile(event, kind) {
+  const file = event.target.files?.[0]; if (!file) return;
+  const url = URL.createObjectURL(file);
+  if (kind === 'vo') {
+    voAudio = new Audio(url);
+    voAudio.addEventListener('loadedmetadata', () => {
+      voDuration = voAudio.duration || 0;
+      document.getElementById('lbl-vo-status').textContent = `✅ ${file.name.slice(0, 18)} (${Math.round(voDuration)}s)`;
+    });
+    document.getElementById('in-vo-mode').value = 'mp3';
+    state.voMode = 'mp3';
+  } else {
+    bgmAudio = new Audio(url); bgmAudio.loop = true;
+    document.getElementById('lbl-bgm-status').textContent = `✅ ${file.name.slice(0, 20)}`;
+    document.getElementById('in-bgm-mode').value = 'mp3';
+    state.bgmMode = 'mp3';
+  }
+}
+
+function fitDurationToVO() {
+  if (!voDuration) { alert('Pehle Voiceover MP3 upload karein.'); return; }
+  const per = Math.max(2, Math.round((voDuration / 6) * 2) / 2);
+  state.sceneSecs = per;
+  document.getElementById('in-sec').value = per;
+  saveState();
+  alert(`6 scenes auto-fit ho gaye: ${per} sec/scene (Total ~${Math.round(per * 6)}s)`);
+}
+
+function exportBackup() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `civil-mission-day${state.day}-backup.json`;
+  a.click();
+}
+function importBackup(event) {
+  const file = event.target.files?.[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      state = { ...structuredClone(DEFAULT_STATE), ...JSON.parse(ev.target.result) };
+      saveState(); fillAdminInputs(); renderAll(); alert('Backup restore ho gaya!');
+    } catch (e) { alert('Invalid JSON backup file.'); }
+  };
+  reader.readAsText(file);
+}
+
+renderAll();
+renderMascot('cheer');
+document.getElementById('hud-caption').innerHTML = captionForScene(0);
+</script>
+</body>
+</html>
