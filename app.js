@@ -1263,6 +1263,7 @@
   window.openStoryMode = function () {
     closeAdmin(); closeThumbEditor(); clearTimers(); stopSpeech(); stopAmbientPad();
     isPlaying = false; isThumbMode = false; isStoryMode = true; isVoiceSpeaking = false;
+    if (!storyCards.some(c => c.id === storyCardKind) && storyCards.length) storyCardKind = storyCards[0].id;
     renderAll();
     document.getElementById('dock-controls').classList.add('hidden');
     document.getElementById('thumb-layer').classList.remove('show');
@@ -1287,6 +1288,8 @@
     document.getElementById('exit-overlay-btn').classList.remove('show', 'bright', 'hidden-clean');
     document.getElementById('dock-controls').classList.remove('hidden');
     goActiveScene(0);
+    const firstActive = getActiveScenes()[0];
+    document.getElementById('hud-caption').innerHTML = captionForSceneId(firstActive ? firstActive.id : 'hook');
   };
 
   /* ------------------ AUDIO & SFX (WITH DUCKING!) ------------------ */
@@ -1860,7 +1863,7 @@
       b.onclick = onClick;
       slot.appendChild(b);
     },
-    loadExtraFile
+    loadExtraFile: loadExternalFile
   };
 
   /* ------------------ BOOT ------------------ */
