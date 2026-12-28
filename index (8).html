@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Civil Services 60-Day Mission — Modular Reel Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@600;700;800&family=Poppins:wght@500;600;700;800;900&family=Teko:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="stage-viewport">
+  <div id="stage">
+    <div class="sunburst"></div>
+    <div class="glow-orb orb-a"></div>
+    <div class="glow-orb orb-b"></div>
+    <div class="vignette"></div>
+
+    <!-- TOP HUD -->
+    <div id="hud-top">
+      <div class="hud-row">
+        <div class="day-badge" id="hud-day-badge">👑 DAY 1 / 60</div>
+        <div class="live-chip"><span class="live-dot"></span><span id="hud-title-chip">MISSION 60</span></div>
+      </div>
+      <div class="hud-progress-wrap">
+        <div class="hud-prog-labels">
+          <span class="raised" id="hud-raised-lbl">₹0 / ₹50,000</span>
+          <span class="target" id="hud-pct-lbl">0.0%</span>
+        </div>
+        <div class="prog-track"><div class="prog-fill" id="hud-prog-fill"></div></div>
+      </div>
+      <div class="scene-dots" id="scene-dots"></div>
+    </div>
+
+    <!-- SCENES (Custom scenes from addons.js auto-append here!) -->
+    <div id="scenes">
+
+      <!-- SCENE 0: HOOK -->
+      <section class="scene active" data-scene-id="hook">
+        <span class="sec-tag anim-item d1">📚 60-DAY STUDY MISSION</span>
+        <div class="anim-item d2">
+          <div class="sub-mission" id="s1-mission-name">CIVIL SERVICES MISSION</div>
+          <div class="hero-title gold-text" id="s1-day-hero">DAY 1</div>
+        </div>
+        <div class="glass-card anim-item d3" style="text-align:left; border-color: rgba(255,209,82,0.55);">
+          <div style="font-size:11px; font-weight:800; color:#93c5fd; letter-spacing:1px;">AB TAK TOTAL RAISED</div>
+          <div class="gold-text" style="font-family:'Teko',sans-serif; font-size:66px; line-height:0.9;" id="s1-total-count">₹0</div>
+          <div style="font-size:11.5px; color:#cbd5e1; font-weight:600;" id="s1-target-note">Target: ₹50,000 • Har ₹10 = ek kadam</div>
+        </div>
+        <div class="stat-grid anim-item d4">
+          <div class="stat-box mile">
+            <div class="stat-label">Aaj Mile</div>
+            <div class="stat-val" id="s1-today-val">₹0</div>
+          </div>
+          <div class="stat-box baki">
+            <div class="stat-label">Baki Target</div>
+            <div class="stat-val" id="s1-baki-val">₹50,000</div>
+          </div>
+        </div>
+        <div class="pill-row anim-item d5" id="s1-pills"></div>
+      </section>
+
+      <!-- SCENE 1: TODAY'S LIST -->
+      <section class="scene" data-scene-id="today">
+        <span class="sec-tag anim-item d1" style="border-color:#10b981; color:#6ee7b7; background:rgba(16,185,129,0.14);">⚡ AAJ KI NAYI LIST</span>
+        <div class="glass-card anim-item d2" style="display:flex; justify-content:space-between; align-items:center; padding:10px 14px;">
+          <div>
+            <div style="font-size:10.5px; color:#94a3b8; font-weight:700; letter-spacing:0.8px;">AAJ KA TOTAL</div>
+            <div style="font-family:'Teko',sans-serif; font-size:44px; line-height:0.9; color:#34d399;" id="s2-today-total">₹0</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:10.5px; color:#94a3b8; font-weight:700; letter-spacing:0.8px;">SUPPORTERS</div>
+            <div style="font-family:'Teko',sans-serif; font-size:40px; line-height:0.9; color:#ffd447;" id="s2-today-count">0</div>
+          </div>
+        </div>
+        <div class="sup-list" id="s2-list"></div>
+      </section>
+
+      <!-- SCENE 2: LEADERBOARD -->
+      <section class="scene" data-scene-id="leaderboard">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;" class="anim-item d1">
+          <span class="sec-tag" style="border-color:#ffc93c; color:#ffe07d; background:rgba(255,201,60,0.14);">🏆 TOP SUPPORTERS</span>
+          <span class="ulat-banner" id="s3-ulat-banner">🔥 ULAT-PHER! NEW #1</span>
+        </div>
+        <div id="s3-board" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </section>
+
+      <!-- SCENE 3: EMOTIONAL STORY -->
+      <section class="scene" data-scene-id="story">
+        <span class="sec-tag anim-item d1" style="border-color:#ec4899; color:#f9a8d4; background:rgba(236,72,153,0.15);">❤️ DIL KI BAAT / STORY</span>
+        <div class="story-quote-card anim-item d2">
+          <div class="story-lines-wrap" id="s4-story-lines"></div>
+          <div class="story-signoff anim-item d5" id="s4-story-sign">📚 Civil Services 60-Day Journey</div>
+        </div>
+      </section>
+
+      <!-- SCENE 4: EXPENSE BREAKDOWN -->
+      <section class="scene" data-scene-id="goals">
+        <span class="sec-tag anim-item d1">🧾 ₹50,000 EXPENSE PLAN</span>
+        <div class="anim-item d2" style="font-size:13px; font-weight:700; color:#e2e8f0; line-height:1.35;">
+          Paisa bilkul transparent — har rupaya seedha padhai ke 3 targets mein:
+        </div>
+        <div id="s5-goals" style="display:flex; flex-direction:column; gap:10px;"></div>
+        <div class="glass-card anim-item d5" style="max-width:295px; padding:10px 13px; border-color:rgba(16,185,129,0.5);">
+          <div style="font-size:12px; font-weight:800; color:#6ee7b7;" id="s5-next-milestone">Next Unlock</div>
+          <div style="font-size:11px; color:#cbd5e1; margin-top:2px;" id="s5-next-left"></div>
+        </div>
+      </section>
+
+      <!-- SCENE 5: QR CTA -->
+      <section class="scene" data-scene-id="qr">
+        <span class="sec-tag anim-item d1" style="align-self:center; border-color:#ffc93c; color:#ffe07d; background:rgba(255,201,60,0.16);">📲 SCAN &amp; SUPPORT MISSION</span>
+        <div class="qr-stage-box">
+          <div class="anim-item d2" style="font-family:'Teko',sans-serif; font-size:44px; line-height:0.95;">
+            <span class="gold-text">₹10 YA ZYADA SUPPORT KARO</span>
+          </div>
+          <div class="qr-frame anim-item d3" id="s6-qr-frame"></div>
+          <div class="upi-pill anim-item d4" id="s6-upi-pill">UPI: yourname@upi</div>
+          <div class="note-small-banner anim-item d5">₹10 se neeche walon ka naam kal ki video mein!</div>
+          <div class="anim-item d5" style="font-size:11px; color:#cbd5e1; font-weight:600;">QR Instagram Highlights mein bhi saved hai 📌</div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- MASCOT -->
+    <div id="mascot-dock" class="pos-s0 mood-cheer">
+      <div class="m-bang">?!</div>
+      <div class="mascot-bob" id="mascot-inner"></div>
+    </div>
+
+    <!-- BOTTOM CAPTIONS -->
+    <div id="hud-bottom">
+      <div class="caption-box" id="caption-box">
+        <div class="caption-text" id="hud-caption">Day 1/60 — Mission update!</div>
+      </div>
+      <div class="handle-tag" id="hud-handle">@mission_civil_60</div>
+    </div>
+
+    <!-- THUMBNAIL MODE -->
+    <div id="thumb-layer" onclick="toggleThumbCleanFromBg(event)">
+      <div class="thumb-rays"></div>
+      <div class="thumb-top">
+        <div class="thumb-crown" id="th-crown">👑</div>
+        <div class="thumb-day" id="th-day">DAY 1</div>
+        <div class="thumb-subtag" id="th-subtag">CIVIL SERVICES • 60 DAYS</div>
+        <div class="thumb-boxes">
+          <div class="t-box mile">
+            <div class="lbl" id="th-mile-lbl">MILE</div>
+            <div class="num" id="th-mile">0</div>
+          </div>
+          <div class="t-box baki">
+            <div class="lbl" id="th-baki-lbl">BAKI</div>
+            <div class="num" id="th-baki">50,000</div>
+          </div>
+        </div>
+      </div>
+      <div class="thumb-center"><div class="thumb-mascot-wrap" id="th-mascot"></div></div>
+      <div class="thumb-bottom">
+        <div class="thumb-bottom-icon" id="th-bottom-icon">🏆</div>
+        <div class="thumb-trophy-txt" id="th-badge">DAY 1</div>
+      </div>
+    </div>
+
+    <!-- INSTAGRAM STORY MODE -->
+    <div id="story-layer" onclick="toggleStoryCleanFromBg(event)">
+      <div class="thumb-rays" style="opacity:0.65;"></div>
+      <div style="position:relative; z-index:2; width:100%;">
+        <div class="day-badge" id="st-day-pill" style="font-size:14px; padding:6px 16px;">👑 DAY 1 / 60 UPDATE</div>
+      </div>
+      <div class="story-body-card" style="position:relative; z-index:2;" id="story-card-content"></div>
+      <div style="position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; gap:6px;">
+        <div style="font-size:13px; font-weight:800; color:#ffd447;" id="st-footer-note">Har ₹10 = meri padhai mein ek kadam ❤️</div>
+        <div class="handle-tag" id="st-handle" style="font-size:12.5px;">@mission_civil_60</div>
+      </div>
+    </div>
+
+    <!-- COUNTDOWN -->
+    <div id="countdown">3</div>
+
+    <!-- FX CANVAS -->
+    <canvas id="fx-canvas" width="450" height="800"></canvas>
+  </div>
+</div>
+
+<!-- Story Mode Card Switcher -->
+<div class="story-top-switch" id="story-switch"></div>
+
+<!-- Thumbnail Mode Toolbar -->
+<div id="thumb-toolbar">
+  <button class="ctl-btn btn-thumb" onclick="openThumbEditor()">✏ EDIT THUMB</button>
+  <button class="ctl-btn btn-story" onclick="cycleThumbTheme()">🎨 THEME</button>
+  <button class="ctl-btn btn-fs" onclick="enterCleanThumb()">📸 CLEAN</button>
+  <button class="ctl-btn btn-play" onclick="downloadThumbPNG()">⬇ PNG</button>
+  <button class="ctl-btn btn-admin" onclick="stopShow()">✕ EXIT</button>
+</div>
+
+<!-- Tap Nav during Playback -->
+<div id="tap-nav">
+  <div onclick="manualSkip(-1)"></div>
+  <div onclick="revealExitBtn()"></div>
+  <div onclick="manualSkip(1)"></div>
+</div>
+
+<button id="exit-overlay-btn" title="Exit" onclick="stopShow()">✕</button>
+
+<!-- Main Floating Dock -->
+<div id="dock-controls">
+  <button class="ctl-btn btn-play" onclick="startShow()">▶ PLAY</button>
+  <button class="ctl-btn btn-story" onclick="openStoryMode()">📲 STORY</button>
+  <button class="ctl-btn btn-thumb" onclick="openThumb()">🖼 THUMB</button>
+  <button class="ctl-btn btn-admin" onclick="openAdmin()">⚙ EDIT</button>
+  <button class="ctl-btn btn-fs" title="Fullscreen" onclick="toggleFullscreen()">⛶</button>
+  <span id="plugin-dock-slot" style="display:inline-flex; gap:6px;"></span>
+</div>
+
+<!-- DEDICATED THUMBNAIL EDITOR DRAWER -->
+<div class="modal-overlay" id="thumb-editor-modal" onclick="if(event.target===this) closeThumbEditor()">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <div style="font-weight:800; font-size:15px;">✏ Thumbnail Editor (Live Preview)</div>
+      <button class="a-btn a-btn-gold" style="padding:6px 12px;" onclick="saveAndCloseThumbEditor()">Done</button>
+    </div>
+    <div class="modal-body">
+      <div class="f-group">
+        <label>Color Theme</label>
+        <div class="theme-swatches" id="th-swatches"></div>
+      </div>
+      <div class="f-row">
+        <div class="f-group"><label>Top Icon / Crown</label><input type="text" id="te-crown" placeholder="👑" oninput="liveThumbEdit()" /></div>
+        <div class="f-group"><label>Big Heading (Auto: DAY X)</label><input type="text" id="te-day-override" placeholder="Auto DAY X" oninput="liveThumbEdit()" /></div>
+      </div>
+      <div class="f-group"><label>Subtitle Ribbon (Khaali = hidden)</label><input type="text" id="te-subtag" placeholder="CIVIL SERVICES • 60 DAYS" oninput="liveThumbEdit()" /></div>
+      <div class="f-row">
+        <div class="f-group"><label>Left Box Label</label><input type="text" id="te-mile-lbl" placeholder="MILE" oninput="liveThumbEdit()" /></div>
+        <div class="f-group"><label>Left Value (Auto: Aaj Mile)</label><input type="text" id="te-mile-val" placeholder="Auto" oninput="liveThumbEdit()" /></div>
+      </div>
+      <div class="f-row">
+        <div class="f-group"><label>Right Box Label</label><input type="text" id="te-baki-lbl" placeholder="BAKI" oninput="liveThumbEdit()" /></div>
+        <div class="f-group"><label>Right Value (Auto: Baki ₹)</label><input type="text" id="te-baki-val" placeholder="Auto" oninput="liveThumbEdit()" /></div>
+      </div>
+      <div class="f-row">
+        <div class="f-group"><label>Bottom Icon</label><input type="text" id="te-bottom-icon" placeholder="🏆" oninput="liveThumbEdit()" /></div>
+        <div class="f-group"><label>Bottom Badge (Auto: DAY X / TOP X)</label><input type="text" id="te-badge-val" placeholder="Auto" oninput="liveThumbEdit()" /></div>
+      </div>
+      <div class="f-row">
+        <div class="f-group">
+          <label>Mascot Expression</label>
+          <select id="te-mood" onchange="liveThumbEdit()">
+            <option value="cheer">😄 Cheer / Happy</option>
+            <option value="shocked">😲 Shocked (Viral!)</option>
+            <option value="happy">🙂 Calm Smile</option>
+          </select>
+        </div>
+        <div class="f-group">
+          <label>Mascot Size: <span id="lbl-te-scale">100</span>%</label>
+          <input type="range" id="te-scale" min="65" max="135" value="100" oninput="document.getElementById('lbl-te-scale').textContent=this.value; liveThumbEdit()" />
+        </div>
+      </div>
+      <div class="f-row">
+        <button class="a-btn a-btn-slate" onclick="resetThumbOverrides()">Auto Numbers Wapas</button>
+        <button class="a-btn a-btn-green" onclick="downloadThumbPNG()">⬇ Save 1080×1920 PNG</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN PANEL (5 TABS) -->
+<div class="modal-overlay" id="admin-panel" onclick="if(event.target===this) closeAdmin()">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <div style="font-weight:800; font-size:15px;">⚙ Mission Studio Control Panel</div>
+      <button class="a-btn a-btn-slate" style="padding:6px 11px;" onclick="closeAdmin()">Close</button>
+    </div>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" data-tab="tab-data" onclick="switchTab('tab-data', this)">📊 Data</button>
+      <button class="tab-btn" data-tab="tab-script" onclick="switchTab('tab-script', this)">✍ Script</button>
+      <button class="tab-btn" data-tab="tab-audio" onclick="switchTab('tab-audio', this)">🎙 Audio</button>
+      <button class="tab-btn" data-tab="tab-qr" onclick="switchTab('tab-qr', this)">📲 Setup</button>
+      <button class="tab-btn" data-tab="tab-addons" onclick="switchTab('tab-addons', this)">🧩 Add-ons</button>
+    </div>
+
+    <div class="modal-body">
+
+      <!-- TAB 1: DAILY DATA -->
+      <div class="tab-pane active" id="tab-data">
+        <div class="warn-box" style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+          <span id="demo-status-txt">Fresh Day 1 (₹0) active hai.</span>
+          <div style="display:flex; gap:6px; flex-shrink:0;">
+            <button class="a-btn a-btn-blue" style="padding:6px 9px; font-size:11px;" onclick="loadSampleDemo()">Demo</button>
+            <button class="a-btn a-btn-red" style="padding:6px 9px; font-size:11px;" onclick="resetRealDay1()">Reset ₹0</button>
+          </div>
+        </div>
+        <div class="f-group">
+          <label>Aaj Ke Supporters Paste Karein (Har line: Naam, Amount)</label>
+          <textarea id="in-today-raw" placeholder="Amit Verma, 500&#10;Priya Singh, 50&#10;Rohan Yadav, 20"></textarea>
+        </div>
+        <div class="f-row">
+          <div class="f-group">
+            <label>Small / &lt;₹10 Total (₹)</label>
+            <input type="number" id="in-extra-small" min="0" value="0" />
+          </div>
+          <div class="f-group">
+            <label>Current Day (1–60)</label>
+            <input type="number" id="in-day" min="1" max="365" />
+          </div>
+        </div>
+        <div class="f-row">
+          <button class="a-btn a-btn-green" onclick="mergeTodayList()">+ Add Today &amp; Update</button>
+          <button class="a-btn a-btn-slate" onclick="undoLastMerge()">↶ Undo Last Add</button>
+        </div>
+        <div class="f-group">
+          <label>All-Time Leaderboard Raw Edit (Naam, Total Amount)</label>
+          <textarea id="in-all-raw" style="min-height:86px;"></textarea>
+        </div>
+        <button class="a-btn a-btn-gold" onclick="saveAllFromAdmin()">💾 Save Data &amp; Preview</button>
+      </div>
+
+      <!-- TAB 2: SCRIPT & SCENES -->
+      <div class="tab-pane" id="tab-script">
+        <div class="f-row">
+          <div class="f-group">
+            <label>Script Language</label>
+            <select id="sel-script-lang">
+              <option value="devanagari">🇮🇳 हिंदी (Best Browser TTS)</option>
+              <option value="hinglish">Aa Hinglish (Best ElevenLabs)</option>
+            </select>
+          </div>
+          <div class="f-group">
+            <label>Script Template</label>
+            <select id="sel-script-tpl"></select>
+          </div>
+        </div>
+        <button class="a-btn a-btn-pink" onclick="generateEmotionalScript()">✨ Auto-Generate Emotional Script &amp; Story</button>
+
+        <div class="f-group">
+          <label>Scene 4: On-Screen Story Lines (Har line alag dikhegi)</label>
+          <textarea id="in-story-lines" style="min-height:80px;"></textarea>
+        </div>
+
+        <div class="f-group">
+          <label>Full Voiceover Script</label>
+          <textarea id="in-script-text" style="min-height:122px;"></textarea>
+        </div>
+
+        <label class="check-chip">
+          <input type="checkbox" id="in-use-script-captions" />
+          <span>Captions meri Script ke saath sync chalayein</span>
+        </label>
+
+        <div class="f-group">
+          <label>Active Scenes in Reel (Day 1 par empty scenes off kar sakte hain):</label>
+          <div class="scene-toggle-grid" id="scene-toggles-box"></div>
+        </div>
+
+        <div class="f-row">
+          <button class="a-btn a-btn-blue" onclick="copyScriptForAI()">📋 Copy Script</button>
+          <button class="a-btn a-btn-green" onclick="speakScriptNow()">🔊 Test Speak</button>
+        </div>
+        <div class="f-row">
+          <button class="a-btn a-btn-slate" onclick="stopSpeech()">⏹ Stop Voice</button>
+          <button class="a-btn a-btn-gold" onclick="saveAllFromAdmin()">💾 Save Script</button>
+        </div>
+      </div>
+
+      <!-- TAB 3: AUDIO -->
+      <div class="tab-pane" id="tab-audio">
+        <div class="f-group">
+          <label>Voiceover Mode</label>
+          <select id="in-vo-mode">
+            <option value="tts">🗣 Built-in Script Reader (Browser Hindi Voice)</option>
+            <option value="mp3">🎙 Uploaded AI Voiceover MP3 (Best Quality!)</option>
+            <option value="off">🔇 Off (Alag App mein record karein)</option>
+          </select>
+        </div>
+
+        <div class="f-row">
+          <div class="f-group">
+            <label>Voiceover MP3</label>
+            <label class="upload-btn">
+              🎙 Choose MP3
+              <input type="file" accept="audio/*" onchange="uploadAudioFile(event, 'vo')" />
+            </label>
+            <span class="file-pill" id="lbl-vo-status">Koi MP3 selected nahi</span>
+          </div>
+          <div class="f-group">
+            <label>Scene Timing Sync</label>
+            <button class="a-btn a-btn-slate" style="width:100%;" onclick="fitDurationToVO()">⏱ Auto-Fit to MP3</button>
+            <span class="file-pill" id="lbl-fit-status">Active scenes mein divide hoga</span>
+          </div>
+        </div>
+
+        <div class="f-group">
+          <label>Browser Voice Select</label>
+          <select id="in-tts-voice"></select>
+        </div>
+        <div class="f-row">
+          <div class="f-group">
+            <label>Voice Speed: <span id="lbl-rate">0.94</span>x</label>
+            <input type="range" id="in-tts-rate" min="0.7" max="1.3" step="0.02" value="0.94" oninput="document.getElementById('lbl-rate').textContent=this.value" />
+          </div>
+          <div class="f-group">
+            <label>Pitch: <span id="lbl-pitch">0.92</span></label>
+            <input type="range" id="in-tts-pitch" min="0.7" max="1.25" step="0.02" value="0.92" oninput="document.getElementById('lbl-pitch').textContent=this.value" />
+          </div>
+        </div>
+
+        <div class="f-row">
+          <div class="f-group">
+            <label>Background Music (BGM)</label>
+            <select id="in-bgm-mode">
+              <option value="pad">🎹 Built-in Ambient Pad</option>
+              <option value="mp3">🎵 Uploaded MP3 Song</option>
+              <option value="off">🔇 Off (IG par 'Barsaat' lagayein)</option>
+            </select>
+          </div>
+          <div class="f-group">
+            <label>SFX Mode (Coin/Whoosh)</label>
+            <select id="in-sfx-mode">
+              <option value="off">🔇 Off (Safest with Voice)</option>
+              <option value="subtle">🔉 Subtle (Voice Ducking)</option>
+              <option value="full">🔊 Full</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="f-row">
+          <div class="f-group">
+            <label>Custom BGM MP3</label>
+            <label class="upload-btn">
+              🎵 Choose BGM
+              <input type="file" accept="audio/*" onchange="uploadAudioFile(event, 'bgm')" />
+            </label>
+            <span class="file-pill" id="lbl-bgm-status">Koi BGM MP3 nahi</span>
+          </div>
+          <div class="f-group">
+            <label>BGM Volume: <span id="lbl-bgm-vol">15</span>%</label>
+            <input type="range" id="in-bgm-vol" min="0" max="45" step="1" value="15" oninput="document.getElementById('lbl-bgm-vol').textContent=this.value; applyBgmVol();" />
+          </div>
+        </div>
+
+        <div class="warn-box">
+          <b>🎵 Tip:</b> Instagram par <b>Barsaat (official_banjaare)</b> lagane ke liye BGM = <b>Off</b> rakhein, upload ke waqt gaana <b>12–18%</b> aur apni voiceover <b>100%</b> par rakhein.
+        </div>
+
+        <div class="f-row">
+          <button class="a-btn a-btn-green" onclick="previewAudioTest()">▶ Preview Audio</button>
+          <button class="a-btn a-btn-gold" onclick="saveAllFromAdmin()">💾 Save Audio</button>
+        </div>
+      </div>
+
+      <!-- TAB 4: SETUP & QR -->
+      <div class="tab-pane" id="tab-qr">
+        <div class="f-row">
+          <div class="f-group"><label>Mission Title (Hero)</label><input type="text" id="in-title" /></div>
+          <div class="f-group"><label>Top-Right Short Chip</label><input type="text" id="in-short-chip" placeholder="MISSION 60" /></div>
+        </div>
+        <div class="f-row">
+          <div class="f-group"><label>Instagram Handle</label><input type="text" id="in-handle" /></div>
+          <div class="f-group"><label>UPI ID</label><input type="text" id="in-upi" placeholder="yourname@upi" /></div>
+        </div>
+        <div class="f-row">
+          <div class="f-group"><label>Total Target (₹)</label><input type="number" id="in-target" min="100" /></div>
+          <div class="f-group"><label>Seconds per Scene</label><input type="number" id="in-sec" min="2" max="30" step="0.5" /></div>
+        </div>
+        <div class="f-row">
+          <div class="f-group"><label>Goal 1 Naam</label><input type="text" id="in-g1n" /></div>
+          <div class="f-group"><label>Goal 1 (₹)</label><input type="number" id="in-g1" /></div>
+        </div>
+        <div class="f-row">
+          <div class="f-group"><label>Goal 2 Naam</label><input type="text" id="in-g2n" /></div>
+          <div class="f-group"><label>Goal 2 (₹)</label><input type="number" id="in-g2" /></div>
+        </div>
+        <div class="f-row">
+          <div class="f-group"><label>Goal 3 Naam</label><input type="text" id="in-g3n" /></div>
+          <div class="f-group"><label>Goal 3 (₹)</label><input type="number" id="in-g3" /></div>
+        </div>
+
+        <div class="f-row">
+          <div class="f-group">
+            <label>UPI QR Image</label>
+            <label class="upload-btn">
+              📲 Upload QR PNG/JPG
+              <input type="file" accept="image/*" onchange="uploadImageFile(event, 'qr')" />
+            </label>
+            <span class="file-pill" id="lbl-qr-status">Abhi upload nahi hua</span>
+          </div>
+          <div class="f-group">
+            <label>Custom Cartoon PNG</label>
+            <label class="upload-btn">
+              🧑 Upload Avatar PNG
+              <input type="file" accept="image/*" onchange="uploadImageFile(event, 'avatar')" />
+            </label>
+            <span class="file-pill" id="lbl-av-status">Built-in SVG active</span>
+          </div>
+        </div>
+        <div class="f-row">
+          <button class="a-btn a-btn-slate" onclick="clearCustomImage('qr')">Remove QR</button>
+          <button class="a-btn a-btn-slate" onclick="clearCustomImage('avatar')">Default Mascot</button>
+        </div>
+
+        <label class="check-chip">
+          <input type="checkbox" id="in-auto-fs" />
+          <span>PLAY dabane par Auto-Fullscreen try karein (URL bar chhupane ke liye)</span>
+        </label>
+
+        <div class="f-row">
+          <button class="a-btn a-btn-pink" onclick="closeAdmin(); openThumb(); openThumbEditor();">✏ Edit Thumbnail</button>
+          <button class="a-btn a-btn-gold" onclick="saveAllFromAdmin()">💾 Save Setup</button>
+        </div>
+        <div class="f-row">
+          <button class="a-btn a-btn-slate" onclick="exportBackup()">⬇ Backup JSON</button>
+          <label class="upload-btn" style="padding:10px 8px;">
+            ⬆ Restore JSON
+            <input type="file" accept=".json,application/json" onchange="importBackup(event)" />
+          </label>
+        </div>
+      </div>
+
+      <!-- TAB 5: ADD-ONS & MODULAR PLUGINS -->
+      <div class="tab-pane" id="tab-addons">
+        <div class="info-box">
+          <b>🧩 Modular Setup Active!</b><br/>
+          Ab aapko <b>index.html</b> ya <b>app.js</b> baar-baar change nahi karna padega:<br/>
+          • Default settings → sirf <b>config.js</b> edit karein.<br/>
+          • Naya theme / script / story card / scene → sirf <b>addons.js</b> ke neeche paste karein (ya nayi <b>.js / .css</b> file yahan add karein).
+        </div>
+
+        <div class="f-group">
+          <label>Extra Plugin File Load Karein (same repo folder mein rakhi .js ya .css)</label>
+          <div style="display:flex; gap:8px;">
+            <input type="text" id="in-extra-plugin" placeholder="e.g. my-theme.js ya custom.css" />
+            <button class="a-btn a-btn-green" style="flex-shrink:0;" onclick="addRuntimePlugin()">+ Add</button>
+          </div>
+          <div id="runtime-plugin-list" style="display:flex; flex-direction:column; gap:6px; margin-top:4px;"></div>
+        </div>
+
+        <div class="f-group">
+          <label>Active Loaded Modules / Extensions:</label>
+          <div id="loaded-addons-summary" class="info-box" style="border-color:rgba(16,185,129,0.45);"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- IN-APP CONFIRM MODAL -->
+<div class="modal-overlay" id="confirm-modal">
+  <div class="confirm-box">
+    <div class="confirm-msg" id="confirm-msg">Are you sure?</div>
+    <div class="f-row">
+      <button class="a-btn a-btn-slate" onclick="resolveConfirm(false)">Cancel</button>
+      <button class="a-btn a-btn-red" id="confirm-ok-btn" onclick="resolveConfirm(true)">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOASTS -->
+<div id="toast-wrap"></div>
+
+<!-- Core Order: config -> app -> addons (Nayi features sirf addons.js mein jodein!) -->
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script src="addons.js"></script>
+</body>
+</html>
